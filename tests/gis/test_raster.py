@@ -390,12 +390,12 @@ def test_clip_errors(rioda):
         rioda.raster.clip_geom(rioda.raster.bounds)
 
 
-def test_reproject():
+def test_reproject(session_rng: np.random.Generator):
     # create data
     kwargs = dict(name="test", crs=4326)
     transform, shape = testdata[1][0], (9, 5, 5)
     da0 = raster_utils.full_from_transform(transform, shape, **kwargs)
-    da0.data = np.random.random(da0.shape)
+    da0.data = session_rng.random(da0.shape)
     ds0 = da0.to_dataset()
     ds1 = raster_utils.full_from_transform(*testdata[1], **kwargs).to_dataset()
     da2 = raster_utils.full_from_transform(*testdata[3], **kwargs).to_dataset()
@@ -784,15 +784,15 @@ def test_grid_utm_parsing():
     )
 
 
-def test_time_dim_no_time_coord():
-    da = xr.DataArray(np.random.rand(5, 5), dims=("y", "x"), name="test")
+def test_time_dim_no_time_coord(session_rng: np.random.Generator):
+    da = xr.DataArray(session_rng.random((5, 5)), dims=("y", "x"), name="test")
     assert da.raster.time_dim is None
 
 
-def test_time_dim_detects_datetime64():
+def test_time_dim_detects_datetime64(session_rng: np.random.Generator):
     time = pd.date_range("2020-01-01", periods=3)
     da = xr.DataArray(
-        np.random.rand(3, 5, 5),
+        session_rng.random((3, 5, 5)),
         dims=("time", "y", "x"),
         coords={"time": time},
         name="test",
@@ -801,9 +801,9 @@ def test_time_dim_detects_datetime64():
     assert da.raster.attrs["time_dim"] == "time"
 
 
-def test_time_dim_detects_object_datetime():
+def test_time_dim_object_datetime(session_rng: np.random.Generator):
     da = xr.DataArray(
-        np.random.rand(3, 5, 5),
+        session_rng.random((3, 5, 5)),
         dims=("time", "y", "x"),
         coords={
             "time": [
@@ -816,9 +816,9 @@ def test_time_dim_detects_object_datetime():
     assert da.raster.time_dim == "time"
 
 
-def test_time_dim_multiple_datetime_dims_error():
+def test_time_dim_multiple_datetime_dims_error(session_rng: np.random.Generator):
     da = xr.DataArray(
-        np.random.rand(3, 3, 5, 5),
+        session_rng.random((3, 3, 5, 5)),
         dims=("time1", "time2", "y", "x"),
         coords={
             "time1": pd.date_range("2020-01-01", periods=3),

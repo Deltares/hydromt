@@ -194,6 +194,18 @@ class TestS3Download:
             is False
         )
 
+    def test_download_tile_falls_back_to_anonymous_on_permission_error(self, tmp_path):
+        """Denied credentialed requests are retried anonymously."""
+        mock_fs, mock_anon_fs = MagicMock(), MagicMock()
+        mock_fs.open.side_effect = PermissionError("Forbidden")
+        mock_anon_fs.open.return_value.__enter__.return_value.read.return_value = b""
+        filename = str(tmp_path / "0/0/0.png")
+
+        assert _download_tile(mock_fs, "bucket", "k/0/0/0.png", filename, mock_anon_fs)
+        mock_anon_fs.open.assert_called_once_with("bucket/k/0/0/0.png", "rb")
+        # without anonymous fallback the denial is a failure
+        assert not _download_tile(mock_fs, "bucket", "k/0/0/0.png", filename)
+
     @patch("hydromt.data_catalog.drivers.raster.slippy_tile_driver.s3fs")
     def test_download_missing_tiles_downloads_and_skips(self, mock_s3fs, tmp_path):
         """Missing tiles are downloaded; tiles that already exist are skipped."""
