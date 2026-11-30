@@ -12,12 +12,12 @@ from hydromt.typing import SourceMetadata
 
 class TestRasterDatasetAdapter:
     @pytest.fixture
-    def example_raster_ds(self):
+    def example_raster_ds(self, session_rng: np.random.Generator):
         nx, ny, nt = 50, 50, 3
         xmin, xmax = -100, -99
         ymin, ymax = 42, 43
-        temp = 15 + 8 * np.random.randn(nx, ny, nt)
-        precip = 10 * np.random.rand(nx, ny, nt)
+        temp = 15 + 8 * session_rng.standard_normal((nx, ny, nt))
+        precip = 10 * session_rng.random((nx, ny, nt))
 
         x = np.linspace(xmin, xmax, nx)
         y = np.linspace(ymax, ymin, ny)  # decreasing, top-left origin

@@ -35,7 +35,7 @@ def test_set_dataarray(mock_model, hydds):
     assert len(grid_component.data.data_vars) == 1
 
 
-def test_set_raise_errors(mock_model, hydds):
+def test_set_raise_errors(mock_model, hydds, session_rng: np.random.Generator):
     grid_component = GridComponent(model=mock_model)
     # Test setting nameless data array
     data_array = hydds.to_array()
@@ -46,7 +46,7 @@ def test_set_raise_errors(mock_model, hydds):
         grid_component.set(data=data_array)
     # Test setting np.ndarray of different shape
     grid_component.set(data=data_array, name="data_array")
-    ndarray = np.random.rand(4, 5)
+    ndarray = session_rng.random((4, 5))
     with pytest.raises(ValueError, match="Shape of data and grid maps do not match"):
         grid_component.set(ndarray, name="ndarray")
 

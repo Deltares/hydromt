@@ -933,7 +933,9 @@ def test_vectormodel(vector_model, tmp_path: Path, mocker: MockerFixture, geodf)
     assert equal, errors
 
 
-def test_vectormodel_vector(vector_model_no_defaults, tmp_path: Path, geoda):
+def test_vectormodel_vector(
+    vector_model_no_defaults, tmp_path: Path, geoda, session_rng: np.random.Generator
+):
     # test set vector
     testds = vector_model_no_defaults.vector.data.copy()
     vector_component = cast(VectorComponent, vector_model_no_defaults.vector)
@@ -948,8 +950,8 @@ def test_vectormodel_vector(vector_model_no_defaults, tmp_path: Path, geoda):
     vector_component.set(testds["zs"], name="precip")
     # geodataframe
     gdf = testds.vector.geometry.to_frame("geometry")
-    gdf["param1"] = np.random.rand(gdf.shape[0])
-    gdf["param2"] = np.random.rand(gdf.shape[0])
+    gdf["param1"] = session_rng.random(gdf.shape[0])
+    gdf["param2"] = session_rng.random(gdf.shape[0])
     vector_component.set(gdf)
     assert "precip" in vector_model_no_defaults.vector.data
     assert "param1" in vector_model_no_defaults.vector.data

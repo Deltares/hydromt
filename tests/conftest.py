@@ -70,6 +70,12 @@ def _configure_pandas():
 
 
 @pytest.fixture(scope="session")
+def session_rng():
+    """Session-scoped RNG for deterministic random sampling in tests."""
+    return np.random.default_rng(100)
+
+
+@pytest.fixture(scope="session")
 def test_data_dir() -> Path:
     data_dir = Path(__file__).parent / "data"
     if not data_dir.is_dir():
@@ -304,17 +310,16 @@ def df():
 
 
 @pytest.fixture
-def timeseries_df():
+def timeseries_df(session_rng: np.random.Generator):
     # Create a date range from 2020-01-01 to 2020-12-31
     dates = pd.date_range(start="2020-01-01", end="2020-12-31", freq="D")
 
     # Generate random values for three columns
-    np.random.seed(42)  # for reproducibility
-    col1 = np.random.randint(0, 100, len(dates))  # integers from 0 to 99
-    col2 = np.random.normal(
+    col1 = session_rng.integers(0, 100, len(dates))  # integers from 0 to 99
+    col2 = session_rng.normal(
         50, 10, len(dates)
     )  # normal distribution with mean 50 and standard deviation 10
-    col3 = np.random.choice(
+    col3 = session_rng.choice(
         ["A", "B", "C"], len(dates)
     )  # categorical values from A, B, or C
 
@@ -391,12 +396,12 @@ def world(test_data_dir) -> gpd.GeoDataFrame:
 
 
 @pytest.fixture
-def ts(geodf):
+def ts(geodf: gpd.GeoDataFrame, session_rng: np.random.Generator):
     dates = pd.date_range("01-01-2000", "12-31-2000", name="time")
     ts = pd.DataFrame(
         index=geodf.index.values,
         columns=dates,
-        data=np.random.rand(geodf.index.size, dates.size),
+        data=session_rng.random((geodf.index.size, dates.size)),
     )
     return ts
 
@@ -414,10 +419,9 @@ def geods(geoda):
 
 
 @pytest.fixture
-def demda():
-    np.random.seed(11)
+def demda(session_rng: np.random.Generator):
     da = xr.DataArray(
-        data=np.random.rand(15, 10),
+        data=session_rng.random((15, 10)),
         dims=("y", "x"),
         coords={"y": -np.arange(0, 1500, 100), "x": np.arange(0, 1000, 100)},
         attrs=dict(_FillValue=-9999),
@@ -428,12 +432,11 @@ def demda():
 
 
 @pytest.fixture
-def lulcda():
+def lulcda(session_rng: np.random.Generator):
     """Imitate VITO land use land cover data."""
-    np.random.seed(11)
     da = xr.DataArray(
         # vito lulc classes
-        data=np.random.choice([20, 30, 40, 110], size=(15, 10)),
+        data=session_rng.choice([20, 30, 40, 110], size=(15, 10)),
         dims=("y", "x"),
         coords={"y": -np.arange(0, 1500, 100), "x": np.arange(0, 1000, 100)},
         attrs=dict(_FillValue=255),
@@ -482,10 +485,9 @@ def hydds(flwda, flwdir):
 
 
 @pytest.fixture
-def obsda():
-    rng = np.random.default_rng(12345)
+def obsda(session_rng: np.random.Generator):
     da = xr.DataArray(
-        data=rng.random(size=365) * 100,
+        data=session_rng.random(size=365) * 100,
         dims=("time"),
         coords={"time": pd.date_range(start="2020-01-01", periods=365, freq="1D")},
         attrs=dict(_FillValue=-9999),
@@ -495,9 +497,9 @@ def obsda():
 
 
 @pytest.fixture
-def raster_ds():
-    temp = 15 + 8 * np.random.randn(2, 2, 3)
-    precip = 10 * np.random.rand(2, 2, 3)
+def raster_ds(session_rng: np.random.Generator):
+    temp = 15 + 8 * session_rng.standard_normal((2, 2, 3))
+    precip = 10 * session_rng.random((2, 2, 3))
     lon = [[-99.83, -99.32], [-99.79, -99.23]]
     lat = [[42.25, 42.21], [42.63, 42.59]]
     return xr.Dataset(
@@ -515,13 +517,12 @@ def raster_ds():
 
 
 @pytest.fixture
-def ts_extremes():
-    rng = np.random.default_rng(12345)
+def ts_extremes(session_rng: np.random.Generator):
     normal = pd.DataFrame(
-        rng.random(size=(365 * 100, 2)) * 100,
+        session_rng.random(size=(365 * 100, 2)) * 100,
         index=pd.date_range(start="2020-01-01", periods=365 * 100, freq="1D"),
     )
-    ext = rng.gumbel(loc=100, scale=25, size=(200, 2))  # Create extremes
+    ext = session_rng.gumbel(loc=100, scale=25, size=(200, 2))  # Create extremes
     for i in range(2):
         normal.loc[normal.nlargest(200, i).index, i] = ext[:, i].reshape(-1)
     da = xr.DataArray(
