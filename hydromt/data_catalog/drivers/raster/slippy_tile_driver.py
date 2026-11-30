@@ -317,27 +317,12 @@ def has_credentials() -> bool:
     return creds is not None and creds.access_key is not None
 
 
-def _download_tile(
-    fs: Any, bucket: str, key: str, filename: str, anon_fs: Any = None
-) -> bool:
-    """Download a single tile from S3 via s3fs. Returns True on success.
-
-    If the request is denied and ``anon_fs`` is given, retry anonymously: available
-    credentials may not grant access to a public bucket.
-    """
-
-    def copy(src_fs: Any) -> None:
-        with src_fs.open(f"{bucket}/{key}", "rb") as src, open(filename, "wb") as dst:
-            shutil.copyfileobj(src, dst)
-
+def _download_tile(fs: Any, bucket: str, key: str, filename: str) -> bool:
+    """Download a single tile from S3 via s3fs. Returns True on success."""
     try:
         Path(filename).parent.mkdir(parents=True, exist_ok=True)
-        try:
-            copy(fs)
-        except PermissionError:
-            if anon_fs is None:
-                raise
-            copy(anon_fs)
+        with fs.open(f"{bucket}/{key}", "rb") as src, open(filename, "wb") as dst:
+            shutil.copyfileobj(src, dst)
         return True
     except Exception as e:
         logger.error(f"Failed to download {key}: {e}")
@@ -387,14 +372,12 @@ def _download_missing_tiles(
         f"Downloading {len(to_download)} missing tiles from s3://{s3_bucket}/{s3_key}/ ..."
     )
 
-    use_credentials = has_credentials()
-    fs = s3fs.S3FileSystem(anon=not use_credentials)
-    anon_fs = s3fs.S3FileSystem(anon=True) if use_credentials else None
+    fs = s3fs.S3FileSystem(anon=not has_credentials())
 
     downloaded = 0
     with ThreadPoolExecutor() as pool:
         futures = [
-            pool.submit(_download_tile, fs, s3_bucket, key, local, anon_fs)
+            pool.submit(_download_tile, fs, s3_bucket, key, local)
             for key, local in to_download
         ]
         for future in futures:
