@@ -11,43 +11,43 @@ from hydromt.data_catalog.drivers.dataframe import PandasDriver
 
 
 class TestPandasDriver:
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_csv(df: pd.DataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.csv"
         df.to_csv(uri, index=False)
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_parquet(df: pd.DataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.parquet"
         df.to_parquet(uri, index=False)
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_xlsx(df: pd.DataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.xlsx"
         df.to_excel(uri, index=False)
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_xls(df: pd.DataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.xls"
         df.to_excel(uri, engine="openpyxl", index=False)
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_fwf(df: pd.DataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.fwf"
         df.to_string(uri, index=False)
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def driver() -> PandasDriver:
         return PandasDriver()
 
@@ -68,8 +68,8 @@ class TestPandasDriver:
         "uri", ["uri_csv", "uri_parquet", uri_xls_param, uri_xlsx_param]
     )
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def _raise_warnings():
         with warnings.catch_warnings():
             warnings.simplefilter("error")
