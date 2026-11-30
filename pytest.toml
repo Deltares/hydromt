@@ -1,0 +1,41 @@
+[pytest]
+minversion = "9.0"
+addopts = ["--ff", "-m", "not manual"]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests as being integration tests",
+    "manual: marks tests as manual, to be run before release",
+]
+
+filterwarnings = [
+    "error",
+    "ignore:numpy.ndarray size changed:RuntimeWarning",
+    # "ignore::rasterio.errors.NotGeoreferencedWarning",                              # upstream issue with rasterio, see https://github.com/rasterio/rasterio/issues/2497
+    "ignore:Detected a customized `__new__` method in subclass:DeprecationWarning", #upstream error in universal_pathlib see https://github.com/fsspec/universal_pathlib?tab=readme-ov-file#migrating-to-v020
+    "ignore::ResourceWarning",                                                      # upstream issue with aoihttp, can remove once aoihttp 4.0 is stable: https://github.com/aio-libs/aiohttp/issues/5426
+    "ignore::pytest.PytestUnraisableExceptionWarning",                              # combine with the above: https://github.com/pytest-dev/pytest/issues/9825
+    'ignore:pathlib\.Path\.__enter__:DeprecationWarning',                           # xugrid in python 3.11
+    #   "ignore:Implicit None on return values is deprecated and will raise KeyErrors:DeprecationWarning"
+    "ignore:__array_wrap__ must accept context and return_scalar arguments \\(positionally\\) in the future:DeprecationWarning",
+    'ignore:Python 3.14 will, by default, filter extracted tar archives:DeprecationWarning',                                     # pooch tarfile in python 3.12
+    "ignore:'mode' parameter is deprecated and will be removed in Pillow 13:DeprecationWarning",                                 # Pillow 13
+
+    # numpy itself silences these
+    # https://github.com/numpy/numpy/blob/46268caa719db95ab2198bcd619f0e3120d7c52e/numpy/__init__.py#L704-L707
+    "ignore:numpy.ndarray size changed:RuntimeWarning",
+
+    # zarr v3 experimental warning
+    "ignore:Consolidated metadata is currently not part in the Zarr format 3 specification:UserWarning",
+    # irrelevant radolan engine warning
+    "ignore:Engine 'radolan' loading failed.*:RuntimeWarning",
+
+    # macos specific, see https://github.com/shapely/shapely/issues/2215
+    "ignore:divide by zero encountered in oriented_envelope:RuntimeWarning:shapely",
+    "ignore:invalid value encountered in oriented_envelope:RuntimeWarning:shapely",
+
+    # NetCDF4 Deprecation warning in its cython code.
+    "ignore:Setting the shape on a NumPy array has been deprecated in NumPy 2.5:DeprecationWarning",
+
+    # pandas warning in its cython code
+    "ignore:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning",
+]

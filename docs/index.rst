@@ -30,10 +30,12 @@ and consult both this documentation and that of the plugin they are using.
         :link-type: ref
 
         :octicon:`rocket;5em;sd-text-icon blue-icon`
-        +++
-        **Getting started**
 
-        New to HydroMT? Start here with our installation instructions and a brief overview of HydroMT.
+        .. card-footer::
+
+            **Getting started**
+
+            New to HydroMT? Start here with our installation instructions and a brief overview of HydroMT.
 
     .. grid-item-card::
         :text-align: center
@@ -41,10 +43,12 @@ and consult both this documentation and that of the plugin they are using.
         :link-type: ref
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        **User Guide**
 
-        Want to know more about how to use HydroMT? Then visit our user guide.
+        .. card-footer::
+
+            **User Guide**
+
+            Want to know more about how to use HydroMT? Then visit our user guide.
 
     .. grid-item-card::
         :text-align: center
@@ -52,10 +56,12 @@ and consult both this documentation and that of the plugin they are using.
         :link-type: ref
 
         :octicon:`terminal;5em;sd-text-icon blue-icon`
-        +++
-        **Creating your own plugin**
 
-        Interested in developing your own HydroMT plugin? Check out our plugin developer guide to get started.
+        .. card-footer::
+
+            **Creating your own plugin**
+
+            Interested in developing your own HydroMT plugin? Check out our plugin developer guide to get started.
 
     .. grid-item-card::
         :text-align: center
@@ -63,10 +69,12 @@ and consult both this documentation and that of the plugin they are using.
         :link-type: doc
 
         :octicon:`graph;5em;sd-text-icon blue-icon`
-        +++
-        **What's new**
 
-        Stay up to date with the latest changes and improvements in HydroMT by visiting our changelog.
+        .. card-footer::
+
+            **What's new**
+
+            Stay up to date with the latest changes and improvements in HydroMT by visiting our changelog.
 
 
 .. toctree::

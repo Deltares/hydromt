@@ -22,8 +22,10 @@ The MIT `license <https://github.com/Deltares/hydromt/blob/docs/LICENSE>`_ appli
         :link-type: doc
 
         :octicon:`tools;5em;sd-text-icon blue-icon`
-        +++
-        Development Installation
+
+        .. card-footer::
+
+            Development Installation
 
 
     .. grid-item-card::
@@ -32,8 +34,10 @@ The MIT `license <https://github.com/Deltares/hydromt/blob/docs/LICENSE>`_ appli
         :link-type: doc
 
         :octicon:`git-branch;5em;sd-text-icon blue-icon`
-        +++
-        Git Conventions
+
+        .. card-footer::
+
+            Git Conventions
 
     .. grid-item-card::
         :text-align: center
@@ -41,8 +45,10 @@ The MIT `license <https://github.com/Deltares/hydromt/blob/docs/LICENSE>`_ appli
         :link-type: doc
 
         :octicon:`code;5em;sd-text-icon blue-icon`
-        +++
-        Code Conventions
+
+        .. card-footer::
+
+            Code Conventions
 
     .. grid-item-card::
         :text-align: center
@@ -50,8 +56,10 @@ The MIT `license <https://github.com/Deltares/hydromt/blob/docs/LICENSE>`_ appli
         :link-type: doc
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        Documentation
+
+        .. card-footer::
+
+            Documentation
 
     .. grid-item-card::
         :text-align: center
@@ -59,8 +67,10 @@ The MIT `license <https://github.com/Deltares/hydromt/blob/docs/LICENSE>`_ appli
         :link-type: doc
 
         :octicon:`beaker;5em;sd-text-icon blue-icon`
-        +++
-        Testing & CI
+
+        .. card-footer::
+
+            Testing & CI
 
     .. grid-item-card::
         :text-align: center
@@ -68,8 +78,10 @@ The MIT `license <https://github.com/Deltares/hydromt/blob/docs/LICENSE>`_ appli
         :link-type: doc
 
         :octicon:`package;5em;sd-text-icon blue-icon`
-        +++
-        Release Process
+
+        .. card-footer::
+
+            Release Process
 
 .. toctree::
     :hidden:

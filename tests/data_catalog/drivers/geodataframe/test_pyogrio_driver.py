@@ -13,36 +13,36 @@ from hydromt.typing import Bbox
 
 
 class TestPyogrioDriver:
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_gjson(geodf: gpd.GeoDataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.geojson"
         geodf.to_file(uri, driver="GeoJSON")
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_shp(geodf: gpd.GeoDataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.shp"
         geodf.to_file(uri, "ESRI Shapefile")
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_gpkg(geodf: gpd.GeoDataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.gpkg"
         geodf.to_file(uri, driver="GPKG")
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def uri_fgb(geodf: gpd.GeoDataFrame, managed_tmp_path: Path) -> str:
         uri = managed_tmp_path / "test.fgb"
         geodf.to_file(uri, driver="FlatGeobuf")
         return str(uri)
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def driver():
         return PyogrioDriver()
 
@@ -53,8 +53,8 @@ class TestPyogrioDriver:
         ["uri_gjson", "uri_shp", "uri_fgb", "uri_gpkg"],
     )
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def _raise_gdal_warnings():
         with warnings.catch_warnings():
             warnings.simplefilter("error")

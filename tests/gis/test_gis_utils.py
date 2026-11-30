@@ -134,8 +134,8 @@ def test_spread():
 
 
 class TestBBoxFromFileAndFilters:
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def vector_data_with_crs(geodf: gpd.GeoDataFrame, managed_tmp_path: Path) -> Path:
         example_data = geodf.set_crs(crs=CRS.from_user_input(4326))
         example_data.to_crs(crs=CRS.from_user_input(3857), inplace=True)
@@ -143,8 +143,8 @@ class TestBBoxFromFileAndFilters:
         example_data.to_file(path, engine="pyogrio")
         return path
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def vector_data_without_crs(
         geodf: gpd.GeoDataFrame, managed_tmp_path: Path
     ) -> Path:
@@ -152,18 +152,18 @@ class TestBBoxFromFileAndFilters:
         geodf.to_file(path, engine="pyogrio")
         return path
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def gdf_mask_without_crs(world: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
         return world[world["name"] == "Chile"]
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def gdf_bbox_with_crs(gdf_mask_without_crs: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
         return gdf_mask_without_crs.set_crs(CRS.from_user_input(4326))
 
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def shapely_bbox(gdf_mask_without_crs: gpd.GeoDataFrame) -> Polygon:
         return box(*list(gdf_mask_without_crs.total_bounds))
 

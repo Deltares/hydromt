@@ -22,8 +22,9 @@ Known model plugins include:
 
         .. image:: ../_static/wflow.png
 
-        +++
-        Wflow plugin :octicon:`link-external`
+        .. card-footer::
+
+            Wflow plugin :octicon:`link-external`
 
     .. grid-item-card::
         :text-align: center
@@ -32,8 +33,9 @@ Known model plugins include:
 
         .. image:: ../_static/SFINCS_logo.png
 
-        +++
-        SFINCS plugin :octicon:`link-external`
+        .. card-footer::
+
+            SFINCS plugin :octicon:`link-external`
 
     .. grid-item-card::
         :text-align: center
@@ -42,8 +44,9 @@ Known model plugins include:
 
         .. image:: ../_static/Delft3D.png
 
-        +++
-        Delwaq plugin :octicon:`link-external`
+        .. card-footer::
+
+            Delwaq plugin :octicon:`link-external`
 
 
     .. grid-item-card::
@@ -53,8 +56,9 @@ Known model plugins include:
 
         .. image:: ../_static/fiat_logo.svg
 
-        +++
-        Delft-FIAT plugin :octicon:`link-external`
+        .. card-footer::
+
+            Delft-FIAT plugin :octicon:`link-external`
 
     .. grid-item-card::
         :text-align: center
@@ -63,8 +67,9 @@ Known model plugins include:
 
         .. image:: ../_static/Delft3D.png
 
-        +++
-        Delft3D FM plugin :octicon:`link-external`
+        .. card-footer::
+
+            Delft3D FM plugin :octicon:`link-external`
 
 
 
