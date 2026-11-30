@@ -150,7 +150,7 @@ exclude = ["docs", "examples", "envs", "tests", "binder", ".github"]
 ## PIXI ##
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "14.0" }]
+platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "15.0" }]
 
 [tool.pixi.feature.py312.dependencies]
 python = "3.12.*"
