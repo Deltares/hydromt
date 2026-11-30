@@ -25,6 +25,8 @@ Changed
 
 Fixed
 -----
+- Named ``index_col`` values are now preserved when selecting variables from CSV and Excel files with the pandas driver, allowing date parsing and time slicing to work (`PR #1548 <https://github.com/Deltares/hydromt/pull/1548>`_).
+- ``GeoDataFrameSource.read_data`` now passes ``self.metadata.crs`` to ``_parse_geom_bbox_buffer``, and ``get_basin_geometry`` now preserves/reprojects the geometry and ``xy`` mask CRS to match ``ds.raster.crs`` so basin GeoJSON files in non-EPSG:4326 projections work properly. (#1563)
 - Fractions not more than 1 in ``raster.rasterize_geometry`` output.
 - Format flag for cli command ``check`` now correctly accepts strings instead of enum members.
 - ``readers.open_raster`` no longer returns a DataArray backed by a closed file handle when reading from a remote filesystem. The handle stays open for as long as the DataArray lives and is closed when the DataArray - or the Dataset returned by ``readers.open_mfraster`` and ``readers.open_raster_from_tindex`` - is closed. Remote rasters are still read lazily.
@@ -33,6 +35,9 @@ Fixed
 - ``writers.write_nc`` with ``gdal_compliant=True`` no longer raises a ``KeyError`` for rotated grids. (#1564)
 - ``read_workflow_yaml`` only makes values that look like a path (with a directory part or a file extension) absolute, so a data catalog source with the same name as a file or folder next to the workflow file is no longer read as that path.
 - ``ModelRoot`` pointing to a file (e.g. a model config file) no longer raises ``NotADirectoryError`` when the root is changed with ``set`` or when the object is garbage collected. Cleanup now only removes empty directories. (#1400)
+- A per-variable ``nodata`` mapping in a RasterDataset catalog entry is now applied to each variable, instead of being skipped as a non-numeric nodata value.
+- The workaround for the recursive ``sys.excepthook`` bug now only applies to rasterio 1.5.0, which is the only affected version.
+- Upgrading a v0 data catalog renames the ``fn_data`` option of GeoDataset vector sources to ``data_path``, so the upgraded source still reads its time series file (#1558).
 
 
 v1.4.1 (2026-08-06)
