@@ -12,8 +12,10 @@ Developer Guide
         :link-type: doc
 
         :octicon:`database;5em;sd-text-icon blue-icon`
-        +++
-        HydroMT Architecture
+
+        .. card-footer::
+
+            HydroMT Architecture
 
     .. grid-item-card::
         :text-align: center
@@ -21,8 +23,10 @@ Developer Guide
         :link-type: doc
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        Plugin Developer Guide
+
+        .. card-footer::
+
+            Plugin Developer Guide
 
     .. grid-item-card::
         :text-align: center
@@ -30,8 +34,10 @@ Developer Guide
         :link-type: doc
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        Core Developer Guide
+
+        .. card-footer::
+
+            Core Developer Guide
 
 .. toctree::
     :maxdepth: 2

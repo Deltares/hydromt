@@ -10,8 +10,10 @@ About HydroMT
         :link-type: ref
 
         :octicon:`question;5em;sd-text-icon blue-icon`
-        +++
-        Why HydroMT?
+
+        .. card-footer::
+
+            Why HydroMT?
 
     .. grid-item-card::
         :text-align: center
@@ -19,8 +21,10 @@ About HydroMT
         :link-type: ref
 
         :octicon:`database;5em;sd-text-icon blue-icon`
-        +++
-        Plugins
+
+        .. card-footer::
+
+            Plugins
 
     .. grid-item-card::
         :text-align: center
@@ -28,8 +32,10 @@ About HydroMT
         :link-type: ref
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        User Stories
+
+        .. card-footer::
+
+            User Stories
 
     .. grid-item-card::
         :text-align: center
@@ -37,8 +43,10 @@ About HydroMT
         :link-type: ref
 
         :octicon:`mortar-board;5em;sd-text-icon blue-icon`
-        +++
-        Publications
+
+        .. card-footer::
+
+            Publications
 
     .. grid-item-card::
         :text-align: center
@@ -46,8 +54,10 @@ About HydroMT
         :link-type: ref
 
         :octicon:`people;5em;sd-text-icon blue-icon`
-        +++
-        Contributors
+
+        .. card-footer::
+
+            Contributors
 
     .. grid-item-card::
         :text-align: center
@@ -55,8 +65,10 @@ About HydroMT
         :link-type: ref
 
         :octicon:`list-unordered;5em;sd-text-icon blue-icon`
-        +++
-        Dependencies
+
+        .. card-footer::
+
+            Dependencies
 
 .. toctree::
    :maxdepth: 2

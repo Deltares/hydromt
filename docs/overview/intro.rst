@@ -12,8 +12,10 @@ Getting started
         :link-type: ref
 
         :octicon:`gear;5em;sd-text-icon blue-icon`
-        +++
-        Installation guide
+
+        .. card-footer::
+
+            Installation guide
 
     .. grid-item-card::
         :text-align: center
@@ -21,8 +23,10 @@ Getting started
         :link-type: ref
 
         :octicon:`device-desktop;5em;sd-text-icon blue-icon`
-        +++
-        How to use HydroMT ?
+
+        .. card-footer::
+
+            How to use HydroMT ?
 
     .. grid-item-card::
         :text-align: center
@@ -30,8 +34,10 @@ Getting started
         :link-type: ref
 
         :octicon:`terminal;5em;sd-text-icon blue-icon`
-        +++
-        Creating your own plugin
+
+        .. card-footer::
+
+            Creating your own plugin
 
     .. grid-item-card::
         :text-align: center
@@ -39,8 +45,10 @@ Getting started
         :link-type: ref
 
         :octicon:`graph;5em;sd-text-icon blue-icon`
-        +++
-        Examples: Working with models
+
+        .. card-footer::
+
+            Examples: Working with models
 
     .. grid-item-card::
         :text-align: center
@@ -48,8 +56,10 @@ Getting started
         :link-type: ref
 
         :octicon:`stack;5em;sd-text-icon blue-icon`
-        +++
-        Examples: Data Catalog
+
+        .. card-footer::
+
+            Examples: Data Catalog
 
     .. grid-item-card::
         :text-align: center
@@ -57,8 +67,10 @@ Getting started
         :link-type: ref
 
         :octicon:`tools;5em;sd-text-icon blue-icon`
-        +++
-        Examples: GIS functionalities (advanced)
+
+        .. card-footer::
+
+            Examples: GIS functionalities (advanced)
 
 
 .. toctree::

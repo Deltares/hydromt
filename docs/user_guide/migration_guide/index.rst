@@ -27,8 +27,10 @@ It is divided into four main parts:
         :link-type: doc
 
         :octicon:`file-moved;5em;sd-text-icon blue-icon`
-        +++
-        Migrating the Data Catalog
+
+        .. card-footer::
+
+            Migrating the Data Catalog
 
     .. grid-item-card::
         :text-align: center
@@ -36,8 +38,10 @@ It is divided into four main parts:
         :link-type: doc
 
         :octicon:`file-moved;5em;sd-text-icon blue-icon`
-        +++
-        Migrating the model workflow file
+
+        .. card-footer::
+
+            Migrating the model workflow file
 
     .. grid-item-card::
         :text-align: center
@@ -45,8 +49,10 @@ It is divided into four main parts:
         :link-type: doc
 
         :octicon:`terminal;5em;sd-text-icon blue-icon`
-        +++
-        Updates for python users
+
+        .. card-footer::
+
+            Updates for python users
 
     .. grid-item-card::
         :text-align: center
@@ -54,8 +60,10 @@ It is divided into four main parts:
         :link-type: ref
 
         :octicon:`database;5em;sd-text-icon blue-icon`
-        +++
-        Migrating your HydroMT plugin
+
+        .. card-footer::
+
+            Migrating your HydroMT plugin
 
 Users migrating from earlier versions of HydroMT should follow these general steps:
 
