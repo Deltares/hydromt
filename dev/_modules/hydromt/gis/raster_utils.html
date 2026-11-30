@@ -904,7 +904,7 @@ window.runMermaid = runMermaid;</script>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return a full DataArray based on a geospatial transform and shape.</span>
 
-<span class="sd">    See :py:meth:`~hydromt.raster_utils.full` for all options.</span>
+<span class="sd">    See :py:meth:`~hydromt.gis.raster_utils.full` for all options.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1201,7 +1201,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">da_friction</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">nodata</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return values of `da_obs` spreaded to cells with `nodata` value within `da_mask`.</span>
+<span class="w">    </span><span class="sd">"""Return values of `da_obs` spread to cells with `nodata` value within `da_mask`.</span>
 
 <span class="sd">    powered by :py:meth:`pyflwdir.gis_utils.spread2d`.</span>
 
@@ -1213,7 +1213,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    da_mask :  xarray.DataArray, optional</span>
 <span class="sd">        Mask of cells to fill with the spreading algorithm, by default None</span>
 <span class="sd">    da_friction :  xarray.DataArray, optional</span>
-<span class="sd">        Friction values used by the spreading algorithm to calcuate the friction</span>
+<span class="sd">        Friction values used by the spreading algorithm to calculate the friction</span>
 <span class="sd">        distance, by default None</span>
 <span class="sd">    nodata : float, optional</span>
 <span class="sd">        Nodata or background value. Must be finite numeric value. If not given the</span>
@@ -1222,7 +1222,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    ds_out: xarray.Dataset</span>
-<span class="sd">        Dataset with spreaded source values, linear index of the source cell</span>
+<span class="sd">        Dataset with spread source values, linear index of the source cell</span>
 <span class="sd">        "source_idx" and friction distance to the source cell "source_dst".</span>
 <span class="sd">    """</span>
     <span class="n">nodata</span> <span class="o">=</span> <span class="n">da_obs</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">nodata</span> <span class="k">if</span> <span class="n">nodata</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">nodata</span>
@@ -1308,7 +1308,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        * new: assert no pixel overlap</span>
 <span class="sd">    **kwargs:</span>
 <span class="sd">        Key-word arguments passed to</span>
-<span class="sd">        :py:meth:`~hydromt.raster.RasterDataArray.reproject`</span>
+<span class="sd">        :py:meth:`~hydromt.gis.raster.RasterDataArray.reproject`</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>

@@ -917,8 +917,8 @@ By default all DataArray are assumed to be on an identical grid and the output
 dataset is a merge of the rasters.
 If <code class="docutils literal notranslate"><span class="pre">concat</span></code> the DataArrays are concatenated along <code class="docutils literal notranslate"><span class="pre">concat_dim</span></code> returning a
 Dataset with a single 3D DataArray.
-If <code class="docutils literal notranslate"><span class="pre">mosaic</span></code> the DataArrays are concatenated along the spatial dimensions
-using <code class="xref py py-meth docutils literal notranslate"><span class="pre">merge()</span></code>.</p>
+If <code class="docutils literal notranslate"><span class="pre">mosaic</span></code> the DataArrays are concatenated along the the spatial dimensions
+using <a class="reference internal" href="hydromt.gis.raster_utils.merge.html#hydromt.gis.raster_utils.merge" title="hydromt.gis.raster_utils.merge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">merge()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -929,29 +929,29 @@ is derived from the basename minus extension in case a list of paths:
 <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.&lt;extension&gt;</span></code> and based on the file basename minus pre-, postfix and
 extension in a path pattern: <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;&lt;*name&gt;&lt;postfix&gt;.&lt;extension&gt;</span></code></p></li>
 <li><p><strong>chunks</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>, <em>optional</em>) – Chunk sizes along each dimension, e.g., 5, (5, 5) or {‘x’: 5, ‘y’: 5}.
-If chunks is provided, it used to load the new DataArray into a dask array.</p></li>
-<li><p><strong>concat</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>optional</em>) – If True, concatenate raster along <code class="docutils literal notranslate"><span class="pre">concat_dim</span></code>. We destinguish the following
+If chunks is provided, it is used to load the new DataArray into a dask array.</p></li>
+<li><p><strong>concat</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>optional</em>) – If True, concatenate raster along <code class="docutils literal notranslate"><span class="pre">concat_dim</span></code>. We distinguish the following
 filenames from which the numerical index and variable name are inferred, where
 the variable name is based on the first raster.
 <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_&lt;index&gt;.&lt;extension&gt;</span></code>
 <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;*&lt;postfix&gt;.&lt;index&gt;</span></code> (PCRaster style; requires path pattern)
 <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;&lt;index&gt;.&lt;extension&gt;</span></code>
 <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.&lt;extension&gt;</span></code> (index based on order)</p></li>
-<li><p><strong>concat_dim</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>optional</em>) – Dimension name of concatenate index, by default ‘dim0’</p></li>
+<li><p><strong>concat_dim</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>optional</em>) – Dimension name of the concatenation index, by default ‘dim0’</p></li>
 <li><p><strong>mosaic</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>optional</em>) – If True create mosaic of several rasters. The variable is named based on
-variable name infered from the first raster.</p></li>
+variable name inferred from the first raster.</p></li>
 <li><p><strong>mosaic_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>, <em>optional</em>) – Mosaic key_word arguments to unify raster crs and/or resolution. See
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">hydromt.merge.merge()</span></code> for options.</p></li>
+<a class="reference internal" href="hydromt.gis.raster_utils.merge.html#hydromt.gis.raster_utils.merge" title="hydromt.gis.raster_utils.merge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hydromt.gis.raster_utils.merge()</span></code></a> for options.</p></li>
 <li><p><strong>filesystem</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractFileSystem</span> <span class="pre">|</span> <span class="pre">None</span></code>, <em>optional</em>) – fsspec filesystem to read the files from. None (default) means the local
 filesystem.</p></li>
-<li><p><strong>**kwargs</strong> – key-word arguments are passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">hydromt.raster.open_raster()</span></code></p></li>
+<li><p><strong>**kwargs</strong> – key-word arguments are passed to <a class="reference internal" href="hydromt.readers.open_raster.html#hydromt.readers.open_raster" title="hydromt.readers.open_raster"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hydromt.readers.open_raster()</span></code></a></p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>data</strong> – The newly created DataSet.</p>
+<dd class="field-even"><p><strong>data</strong> – The newly created Dataset.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">DataSet</span></code></p>
+<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></p>
 </dd>
 </dl>
 </dd></dl>

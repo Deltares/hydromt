@@ -834,7 +834,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    root: Path</span>
 <span class="sd">        root directory to search for data_catalog.yml files</span>
 <span class="sd">    """</span>
-    <span class="c1"># we don't use pooch.create_registry here as we want to only include vaild data_catalog.yml files</span>
+    <span class="c1"># we don't use pooch.create_registry here as we want to only include valid data_catalog.yml files</span>
     <span class="n">registry</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"**/data_catalog.yml"</span><span class="p">):</span>
         <span class="n">key</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>

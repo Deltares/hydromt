@@ -528,7 +528,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:09:21,081 - hydromt - log - INFO - HydroMT version: 1.5.0.dev0
+2026-11-30 11:49:12,708 - hydromt - log - INFO - HydroMT version: 1.5.0.dev0
 </pre></div></div>
 </div>
 </section>
@@ -550,8 +550,8 @@ been extended with a basin mask layer, which together with the basin index vecto
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:09:21,102 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Reading data catalog artifact_data v1.0.0
-2026-11-30 09:09:21,103 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from /home/runner/.hydromt/artifact_data/v1.0.0/data_catalog.yml
+2026-11-30 11:49:12,735 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Reading data catalog artifact_data v1.0.0
+2026-11-30 11:49:12,736 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from /home/runner/.hydromt/artifact_data/v1.0.0/data_catalog.yml
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -581,7 +581,7 @@ Datum: World Geodetic System 1984 ensemble
 - Ellipsoid: WGS 84
 - Prime Meridian: Greenwich
 , unit=None, extent={}, nodata=None, attrs={}, category=&#39;topography&#39;, paper_doi=&#39;10.1029/2019WR024873&#39;, paper_ref=&#39;Yamazaki et al. (2019)&#39;, url=&#39;http://hydro.iis.u-tokyo.ac.jp/~yamadai/MERIT_Hydro&#39;, license=&#39;CC-BY-NC 4.0 or ODbL 1.0&#39;)
-2026-11-30 09:09:21,835 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading merit_hydro RasterDataset data from /home/runner/.hydromt/artifact_data/v1.0.0/merit_hydro/{variable}.tif
+2026-11-30 11:49:13,369 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading merit_hydro RasterDataset data from /home/runner/.hydromt/artifact_data/v1.0.0/merit_hydro/{variable}.tif
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -664,8 +664,8 @@ Datum: World Geodetic System 1984 ensemble
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:09:22,424 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading merit_hydro_index GeoDataFrame data from /home/runner/.hydromt/artifact_data/v1.0.0/merit_hydro_index.gpkg
-2026-11-30 09:09:22,480 - hydromt.model.processes.basin_mask - basin_mask - INFO - basin bbox: [12.1958, 45.5850, 12.8983, 46.4167]
+2026-11-30 11:49:13,975 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading merit_hydro_index GeoDataFrame data from /home/runner/.hydromt/artifact_data/v1.0.0/merit_hydro_index.gpkg
+2026-11-30 11:49:14,034 - hydromt.model.processes.basin_mask - basin_mask - INFO - basin bbox: [12.1958, 45.5850, 12.8983, 46.4167]
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -725,7 +725,7 @@ Datum: World Geodetic System 1984 ensemble
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:09:24,718 - hydromt.model.processes.basin_mask - basin_mask - INFO - subbasin bbox: [12.2350, 45.7950, 12.8783, 46.4167]
+2026-11-30 11:49:16,334 - hydromt.model.processes.basin_mask - basin_mask - INFO - subbasin bbox: [12.2350, 45.7950, 12.8783, 46.4167]
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -781,8 +781,8 @@ Datum: World Geodetic System 1984 ensemble
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:09:25,769 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading merit_hydro_index GeoDataFrame data from /home/runner/.hydromt/artifact_data/v1.0.0/merit_hydro_index.gpkg
-2026-11-30 09:09:25,880 - hydromt.model.processes.basin_mask - basin_mask - INFO - subbasin bbox: [12.1958, 45.7192, 12.8783, 46.4167]
+2026-11-30 11:49:17,426 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading merit_hydro_index GeoDataFrame data from /home/runner/.hydromt/artifact_data/v1.0.0/merit_hydro_index.gpkg
+2026-11-30 11:49:17,535 - hydromt.model.processes.basin_mask - basin_mask - INFO - subbasin bbox: [12.1958, 45.7192, 12.8783, 46.4167]
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -817,7 +817,7 @@ Datum: World Geodetic System 1984 ensemble
 </section>
 <section id="Delineate-interbasins">
 <h2>Delineate interbasins<a class="headerlink" href="#Delineate-interbasins" title="Link to this heading">#</a></h2>
-<p>Get an inter-basin based on the streams within a <code class="docutils literal notranslate"><span class="pre">bbox</span></code>. The inter-basin is limited to the most downstream contiguous area within the bbox that drains to the stream. Here the stream defined by a <code class="docutils literal notranslate"><span class="pre">&lt;variable&gt;:&lt;threshold&gt;</span></code> pair, in this case a stream order larger or equal to 8. The <code class="docutils literal notranslate"><span class="pre">variable</span></code> should be present in the dataset <code class="docutils literal notranslate"><span class="pre">ds</span></code>. The <code class="docutils literal notranslate"><span class="pre">buffer</span></code> is required to check wether streams flow in and out of the bbox.</p>
+<p>Get an inter-basin based on the streams within a <code class="docutils literal notranslate"><span class="pre">bbox</span></code>. The inter-basin is limited to the most downstream contiguous area within the bbox that drains to the stream. Here the stream defined by a <code class="docutils literal notranslate"><span class="pre">&lt;variable&gt;:&lt;threshold&gt;</span></code> pair, in this case a stream order larger or equal to 8. The <code class="docutils literal notranslate"><span class="pre">variable</span></code> should be present in the dataset <code class="docutils literal notranslate"><span class="pre">ds</span></code>. The <code class="docutils literal notranslate"><span class="pre">buffer</span></code> is required to check whether streams flow in and out of the bbox.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
@@ -841,7 +841,7 @@ Datum: World Geodetic System 1984 ensemble
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:09:28,456 - hydromt.model.processes.basin_mask - basin_mask - INFO - interbasin bbox: [12.5000, 45.7200, 12.7000, 46.0000]
+2026-11-30 11:49:20,117 - hydromt.model.processes.basin_mask - basin_mask - INFO - interbasin bbox: [12.5000, 45.7200, 12.7000, 46.0000]
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">

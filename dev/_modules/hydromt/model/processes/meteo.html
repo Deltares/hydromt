@@ -775,7 +775,7 @@ window.runMermaid = runMermaid;</script>
                 <article class="bd-article">
                   
   <h1>Source code for hydromt.model.processes.meteo</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Implementaion of forcing workflows."""</span>
+<span></span><span class="sd">"""Implementation of forcing workflows."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -870,7 +870,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">clim</span> <span class="o">=</span> <span class="n">clim</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="n">clim</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">dim0</span><span class="p">:</span> <span class="s2">"month"</span><span class="p">})</span>
         <span class="k">if</span> <span class="n">clim</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="mi">12</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Precip climatology does not contain 12 months."</span><span class="p">)</span>
-        <span class="c1"># set missings to NaN</span>
+        <span class="c1"># set missing to NaN</span>
         <span class="n">clim</span> <span class="o">=</span> <span class="n">clim</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">mask_nodata</span><span class="p">()</span>
         <span class="k">assert</span> <span class="n">clim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="c1"># calculate downscaling multiplication factor</span>
@@ -1286,11 +1286,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        DataArray with high res lat/lon axis and elevation data</span>
 <span class="sd">    g : float, default 9.80665</span>
 <span class="sd">        gravitational constant [m s-2]</span>
-<span class="sd">    R_air : float, default 8.3144621</span>
-<span class="sd">        specific gas constant for dry air [J mol-1 K-1]</span>
-<span class="sd">    Mo : float, default 0.0289644</span>
-<span class="sd">        molecular weight of gas [kg / mol]</span>
-<span class="sd">    lapse_rate : float, deafult -0.0065</span>
+<span class="sd">    r_air : float, default 8.3144621</span>
+<span class="sd">        universal gas constant [J mol-1 K-1]</span>
+<span class="sd">    mo : float, default 0.0289644</span>
+<span class="sd">        molar mass of dry air [kg / mol]</span>
+<span class="sd">    lapse_rate : float, default -0.0065</span>
 <span class="sd">        lapse rate of temperature [C m-1]</span>
 
 <span class="sd">    Returns</span>

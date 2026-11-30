@@ -1067,7 +1067,7 @@ window.runMermaid = runMermaid;</script>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">mesh_datasets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">xu</span><span class="o">.</span><span class="n">UgridDataset</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Dictionnary of grid names and corresponding UgridDataset topology and data variables in mesh."""</span>  <span class="c1"># noqa: E501</span>
+<span class="w">        </span><span class="sd">"""Dictionary of grid names and corresponding UgridDataset topology and data variables in mesh."""</span>  <span class="c1"># noqa: E501</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_empty</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">{</span>
                 <span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_mesh</span><span class="p">(</span><span class="n">grid_name</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">include_data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>

@@ -882,7 +882,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">        If vector already contains a geometry layer different than data,</span>
 <span class="sd">        `overwrite_geom` can be set to True to overwrite the complete vector</span>
-<span class="sd">        object wit data (use with caution as previous data could be lost).</span>
+<span class="sd">        object with data (use with caution as previous data could be lost).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1060,7 +1060,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            * The geojson file contains both the attribute and the geometry data</span>
 <span class="sd">                (filename set to None). This option is possible only if all data variables</span>
 <span class="sd">                are 1D. Else the data will be written to netcdf. Key-word arguments are</span>
-<span class="sd">                passed to :py:meth:`~hydromt.vector.GeoDataset.to_gdf`</span>
+<span class="sd">                passed to :py:meth:`~hydromt.gis.vector.GeoDataset.to_gdf`</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1073,7 +1073,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        ogr_compliant : bool</span>
 <span class="sd">            If filename only, write the netCDF4 file in an ogr compliant format</span>
 <span class="sd">            This makes it readable as a vector file in e.g. QGIS</span>
-<span class="sd">            see :py:meth:`~hydromt.vector.GeoBase.ogr_compliant` for more details.</span>
+<span class="sd">            see :py:meth:`~hydromt.gis.vector.GeoBase.ogr_compliant` for more details.</span>
 <span class="sd">        to_netcdf_kwargs: dict, optional</span>
 <span class="sd">            Additional keyword arguments that are passed to the `write_nc` function.</span>
 <span class="sd">        to_gdf_kwargs: dict, optional</span>

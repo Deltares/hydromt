@@ -923,7 +923,7 @@
 <td><p>Read netcdf files at &lt;root&gt;/&lt;file&gt; and return as dict of xarray.Dataset.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../_generated/hydromt.readers.open_raster.html#hydromt.readers.open_raster" title="hydromt.readers.open_raster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open_raster</span></code></a>(uri, *[, mask_nodata, chunks, ...])</p></td>
-<td><p>Open a gdal-readable file with rasterio based on.</p></td>
+<td><p>Open a gdal-readable file with rasterio based on <code class="xref py py-meth docutils literal notranslate"><span class="pre">rioxarray.open_rasterio()</span></code>, but return squeezed DataArray.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../_generated/hydromt.readers.open_raster_from_tindex.html#hydromt.readers.open_raster_from_tindex" title="hydromt.readers.open_raster_from_tindex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open_raster_from_tindex</span></code></a>(tindex_path, *[, ...])</p></td>
 <td><p>Read and merge raster tiles.</p></td>

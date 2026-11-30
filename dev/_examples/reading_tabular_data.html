@@ -502,15 +502,15 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:10:15,565 - hydromt - log - INFO - HydroMT version: 1.5.0.dev0
-2026-11-30 09:10:15,566 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from data/tabular_data_catalog.yml
+2026-11-30 11:50:11,248 - hydromt - log - INFO - HydroMT version: 1.5.0.dev0
+2026-11-30 11:50:11,248 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from data/tabular_data_catalog.yml
 </pre></div></div>
 </div>
 <section id="Pandas-driver">
 <h2>Pandas driver<a class="headerlink" href="#Pandas-driver" title="Link to this heading">#</a></h2>
 <section id="time-series-data">
 <h3>time series data<a class="headerlink" href="#time-series-data" title="Link to this heading">#</a></h3>
-<p>To read 2D tabular data from a comma-separated file (csv) and parse it into a <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html">pandas.DataFrame</a> we use the <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html">pandas.read_csv()</a>. Any <em>driver_kwargs</em> in the data catalog are passed to this method, e.g., parsing dates in the “time” colum and setting this as the index.</p>
+<p>To read 2D tabular data from a comma-separated file (csv) and parse it into a <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html">pandas.DataFrame</a> we use the <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html">pandas.read_csv()</a>. Any <em>driver_kwargs</em> in the data catalog are passed to this method, e.g., parsing dates in the “time” column and setting this as the index.</p>
 <p>This works similarly for excel tables, but based on the <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html#pandas.read_excel">pandas.read_excel()</a> method.</p>
 <p>For demonstration we use a dummy example timeseries data in csv.</p>
 <div class="nbinput docutils container">
@@ -546,7 +546,7 @@ DataFrameSource(name=&#39;example_csv_data&#39;, uri=&#39;example_csv_data.csv&#
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:10:15,596 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading example_csv_data DataFrame data from /home/runner/work/hydromt/hydromt/docs/_examples/data/example_csv_data.csv
+2026-11-30 11:50:11,285 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading example_csv_data DataFrame data from /home/runner/work/hydromt/hydromt/docs/_examples/data/example_csv_data.csv
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -639,7 +639,7 @@ DataFrameSource(name=&#39;example_csv_data&#39;, uri=&#39;example_csv_data.csv&#
 </section>
 <section id="reclassification-table">
 <h3>reclassification table<a class="headerlink" href="#reclassification-table" title="Link to this heading">#</a></h3>
-<p>Another typical usecase for tabular data are reclassification tables to reclassify e.g. land use data to manning roughness. An example of this data is shown in the cells below. Note tha the values are not validated and likely too high!</p>
+<p>Another typical usecase for tabular data are reclassification tables to reclassify e.g. land use data to manning roughness. An example of this data is shown in the cells below. Note that the values are not validated and likely too high!</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -655,9 +655,9 @@ DataFrameSource(name=&#39;example_csv_data&#39;, uri=&#39;example_csv_data.csv&#
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:10:16,008 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from data/vito_reclass.yml
-2026-11-30 09:10:16,024 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Reading data catalog artifact_data latest
-2026-11-30 09:10:16,025 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from /home/runner/.hydromt/artifact_data/v1.0.0/data_catalog.yml
+2026-11-30 11:50:11,761 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from data/vito_reclass.yml
+2026-11-30 11:50:11,783 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Reading data catalog artifact_data latest
+2026-11-30 11:50:11,784 - hydromt.data_catalog.data_catalog - data_catalog - INFO - Parsing data catalog from /home/runner/.hydromt/artifact_data/v1.0.0/data_catalog.yml
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -683,7 +683,7 @@ DataFrameSource(name=&#39;vito_reclass&#39;, uri=&#39;vito_reclass.csv&#39;, dat
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:10:16,915 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading vito_reclass DataFrame data from /home/runner/work/hydromt/hydromt/docs/_examples/data/vito_reclass.csv
+2026-11-30 11:50:12,586 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading vito_reclass DataFrame data from /home/runner/work/hydromt/hydromt/docs/_examples/data/vito_reclass.csv
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -770,7 +770,7 @@ DataFrameSource(name=&#39;vito_reclass&#39;, uri=&#39;vito_reclass.csv&#39;, dat
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2026-11-30 09:10:16,926 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading vito_2015 RasterDataset data from /home/runner/.hydromt/artifact_data/latest/vito.tif
+2026-11-30 11:50:12,597 - hydromt.data_catalog.sources.data_source - data_source - INFO - Reading vito_2015 RasterDataset data from /home/runner/.hydromt/artifact_data/latest/vito.tif
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -779,7 +779,7 @@ DataFrameSource(name=&#39;vito_reclass&#39;, uri=&#39;vito_reclass.csv&#39;, dat
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;matplotlib.image.AxesImage at 0x752345c5b230&gt;
+&lt;matplotlib.image.AxesImage at 0x78eb5328b230&gt;
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">

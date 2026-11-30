@@ -1113,7 +1113,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    river_upa: float, optional</span>
 <span class="sd">        Minimum upstream area threshold [km2] for inflowing rivers, by default 5 km2</span>
 <span class="sd">    river_len: float, optional</span>
-<span class="sd">        Mimimum distance from river outlet for inflowing river location,</span>
+<span class="sd">        Minimum distance from river outlet for inflowing river location,</span>
 <span class="sd">        by default 1000 m.</span>
 <span class="sd">    uparea_name, flwdir_name : str, optional</span>
 <span class="sd">        Name of upstream area (default "uparea") and flow direction ("flwdir") variables</span>
@@ -1161,7 +1161,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">elvsyn_reproj</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">set_crs</span><span class="p">(</span><span class="n">crs</span><span class="p">)</span>
     <span class="n">elvsyn_reproj</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">set_nodata</span><span class="p">(</span><span class="n">nodata</span><span class="p">)</span>
     <span class="c1"># get flow directions based on reprojected synthetic elevation</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Deriving flow direction from reprojected synthethic elevation."</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Deriving flow direction from reprojected synthetic elevation."</span><span class="p">)</span>
     <span class="n">da_flw1</span> <span class="o">=</span> <span class="n">d8_from_dem</span><span class="p">(</span><span class="n">elvsyn_reproj</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="n">flwdir</span> <span class="o">=</span> <span class="n">flwdir_from_da</span><span class="p">(</span><span class="n">da_flw1</span><span class="p">,</span> <span class="n">ftype</span><span class="o">=</span><span class="s2">"d8"</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">elv_mask</span><span class="p">)</span>
     <span class="c1"># find source river cells outside destination grid bbox</span>
@@ -1460,7 +1460,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    flwdir_name : str, optional</span>
 <span class="sd">        name of flow direction DataArray, by default 'flwdir'</span>
 <span class="sd">    kwargs : key-word arguments</span>
-<span class="sd">        Keyword arguments based to the :py:meth:`~hydromt.flw.basin_map` method.</span>
+<span class="sd">        Keyword arguments based to the :py:meth:`~hydromt.gis.flw.basin_map` method.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>

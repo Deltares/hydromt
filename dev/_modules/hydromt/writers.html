@@ -862,7 +862,7 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Write xarray.Dataset and/or xarray.DataArray to netcdf file.</span>
 
 <span class="sd">    Possibility to update the xarray objects attributes to get GDAL compliant NetCDF</span>
-<span class="sd">    files, using :py:meth:`~hydromt.raster.gdal_compliant`.</span>
+<span class="sd">    files, using :py:meth:`~hydromt.gis.raster.XRasterBase.gdal_compliant`.</span>
 <span class="sd">    The function will first try to directly write to file. In case of</span>
 <span class="sd">    PermissionError, it will first write a temporary file and move the file over.</span>
 
@@ -878,7 +878,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        Whether or not to compress the data, by default False</span>
 <span class="sd">    gdal_compliant : bool, optional</span>
 <span class="sd">        If True, convert xarray.Dataset and/or xarray.DataArray to gdal compliant</span>
-<span class="sd">        format using :py:meth:`~hydromt.raster.gdal_compliant`, by default False</span>
+<span class="sd">        format using :py:meth:`~hydromt.gis.raster.XRasterBase.gdal_compliant`, by default False</span>
 <span class="sd">    rename_dims : bool, optional</span>
 <span class="sd">        If True, rename x_dim and y_dim to standard names depending on the CRS</span>
 <span class="sd">        (x/y for projected and lat/lon for geographic). Only used if</span>
@@ -933,8 +933,10 @@ window.runMermaid = runMermaid;</script>
         <span class="n">y_old</span><span class="p">,</span> <span class="n">x_old</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">dims</span>
         <span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">gdal_compliant</span><span class="p">(</span><span class="n">rename_dims</span><span class="o">=</span><span class="n">rename_dims</span><span class="p">,</span> <span class="n">force_sn</span><span class="o">=</span><span class="n">force_sn</span><span class="p">)</span>
         <span class="n">y_dim</span><span class="p">,</span> <span class="n">x_dim</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">dims</span>
-        <span class="n">encoding</span><span class="p">[</span><span class="n">y_dim</span><span class="p">]</span> <span class="o">=</span> <span class="n">encoding</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">y_old</span><span class="p">)</span>
-        <span class="n">encoding</span><span class="p">[</span><span class="n">x_dim</span><span class="p">]</span> <span class="o">=</span> <span class="n">encoding</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">x_old</span><span class="p">)</span>
+        <span class="c1"># rotated grids have no coordinates (and no encoding) for the dimensions</span>
+        <span class="k">for</span> <span class="n">old_dim</span><span class="p">,</span> <span class="n">new_dim</span> <span class="ow">in</span> <span class="p">((</span><span class="n">y_old</span><span class="p">,</span> <span class="n">y_dim</span><span class="p">),</span> <span class="p">(</span><span class="n">x_old</span><span class="p">,</span> <span class="n">x_dim</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">old_dim</span> <span class="ow">in</span> <span class="n">encoding</span><span class="p">:</span>
+                <span class="n">encoding</span><span class="p">[</span><span class="n">new_dim</span><span class="p">]</span> <span class="o">=</span> <span class="n">encoding</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">old_dim</span><span class="p">)</span>
 
     <span class="n">to_netcdf_kwargs</span><span class="p">[</span><span class="s2">"encoding"</span><span class="p">]</span> <span class="o">=</span> <span class="n">encoding</span>
 

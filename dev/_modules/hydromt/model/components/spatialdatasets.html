@@ -971,7 +971,7 @@ window.runMermaid = runMermaid;</script>
 <span class="w">        </span><span class="sd">"""Write dictionary of xarray.Dataset and/or xarray.DataArray to netcdf files.</span>
 
 <span class="sd">        Possibility to update the xarray objects attributes to get GDAL compliant NetCDF</span>
-<span class="sd">        files, using :py:meth:`~hydromt.raster.gdal_compliant`.</span>
+<span class="sd">        files, using :py:meth:`~hydromt.gis.raster.XRasterBase.gdal_compliant`.</span>
 <span class="sd">        The function will first try to directly write to file. In case of</span>
 <span class="sd">        PermissionError, it will first write a temporary file and then move the file.</span>
 
@@ -985,7 +985,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            filename relative to model root and should contain a {name} placeholder</span>
 <span class="sd">        gdal_compliant: bool, optional</span>
 <span class="sd">            If True, convert xarray.Dataset and/or xarray.DataArray to gdal compliant</span>
-<span class="sd">            format using :py:meth:`~hydromt.raster.gdal_compliant`</span>
+<span class="sd">            format using :py:meth:`~hydromt.gis.raster.XRasterBase.gdal_compliant`</span>
 <span class="sd">        rename_dims: bool, optional</span>
 <span class="sd">            If True, rename x_dim and y_dim to standard names depending on the CRS</span>
 <span class="sd">            (x/y for projected and lat/lon for geographic). Only used if</span>

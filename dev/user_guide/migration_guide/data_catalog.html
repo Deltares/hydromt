@@ -490,7 +490,7 @@ clearer separation of responsibilities across several new classes (<code class="
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> is renamed to <code class="docutils literal notranslate"><span class="pre">uri</span></code></p></li>
 <li><p><strong>driver</strong>: <code class="docutils literal notranslate"><span class="pre">filesystem</span></code> or <code class="docutils literal notranslate"><span class="pre">driver_kwargs</span></code> moved under <code class="docutils literal notranslate"><span class="pre">driver</span></code>. <code class="docutils literal notranslate"><span class="pre">driver</span></code> can
-be a single string or a dictionnary with name and options (passed to underlying function
+be a single string or a dictionary with name and options (passed to underlying function
 that will read the data, e.g. xarray.open_mfdataset, etc.).</p></li>
 <li><p><strong>data_adapter</strong>:<code class="docutils literal notranslate"><span class="pre">unit_add</span></code>, <code class="docutils literal notranslate"><span class="pre">unit_mult</span></code>, <code class="docutils literal notranslate"><span class="pre">rename</span></code>, etc. moved under <code class="docutils literal notranslate"><span class="pre">data_adapter</span></code></p></li>
 <li><p><strong>uri_resolver</strong>: can be specified mostly in the case of tiled rasters to pass required options.</p></li>

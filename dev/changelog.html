@@ -456,12 +456,18 @@
 <section id="fixed">
 <h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Named <code class="docutils literal notranslate"><span class="pre">index_col</span></code> values are now preserved when selecting variables from CSV and Excel files with the pandas driver, allowing date parsing and time slicing to work (<a class="reference external" href="https://github.com/Deltares/hydromt/pull/1548">PR #1548</a>).</p></li>
 <li><p>Fractions not more than 1 in <code class="docutils literal notranslate"><span class="pre">raster.rasterize_geometry</span></code> output.</p></li>
 <li><p>Format flag for cli command <code class="docutils literal notranslate"><span class="pre">check</span></code> now correctly accepts strings instead of enum members.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">readers.open_raster</span></code> no longer returns a DataArray backed by a closed file handle when reading from a remote filesystem. The handle stays open for as long as the DataArray lives and is closed when the DataArray - or the Dataset returned by <code class="docutils literal notranslate"><span class="pre">readers.open_mfraster</span></code> and <code class="docutils literal notranslate"><span class="pre">readers.open_raster_from_tindex</span></code> - is closed. Remote rasters are still read lazily.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">readers.open_mfraster</span></code> now closes the file handles it already opened when reading a later file fails, instead of leaking them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">readers.open_raster_from_tindex</span></code> no longer silently drops tiles whose location in the tile index is an absolute path, and reads the tile index itself through the given filesystem.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">writers.write_nc</span></code> with <code class="docutils literal notranslate"><span class="pre">gdal_compliant=True</span></code> no longer raises a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for rotated grids. (#1564)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">read_workflow_yaml</span></code> only makes values that look like a path (with a directory part or a file extension) absolute, so a data catalog source with the same name as a file or folder next to the workflow file is no longer read as that path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ModelRoot</span></code> pointing to a file (e.g. a model config file) no longer raises <code class="docutils literal notranslate"><span class="pre">NotADirectoryError</span></code> when the root is changed with <code class="docutils literal notranslate"><span class="pre">set</span></code> or when the object is garbage collected. Cleanup now only removes empty directories. (#1400)</p></li>
+<li><p>A per-variable <code class="docutils literal notranslate"><span class="pre">nodata</span></code> mapping in a RasterDataset catalog entry is now applied to each variable, instead of being skipped as a non-numeric nodata value.</p></li>
+<li><p>The workaround for the recursive <code class="docutils literal notranslate"><span class="pre">sys.excepthook</span></code> bug now only applies to rasterio 1.5.0, which is the only affected version.</p></li>
+<li><p>Upgrading a v0 data catalog renames the <code class="docutils literal notranslate"><span class="pre">fn_data</span></code> option of GeoDataset vector sources to <code class="docutils literal notranslate"><span class="pre">data_path</span></code>, so the upgraded source still reads its time series file (#1558).</p></li>
 </ul>
 </section>
 </section>
@@ -612,7 +618,7 @@
 <li><p>Relative path in the workflow yaml were not correctly resolved. (#1304)</p></li>
 <li><p>Fix pydantic for V1 catalog for nodata and fix the catalog upgrade to convert nodata and extra metadata arguments. (#1304)</p></li>
 <li><p>Fix pydantic for V1 catalog for attrs and fix the catalog upgrade to convert attrs arguments.</p></li>
-<li><p>Do not pass metadata “extent” from catalog in xarray objects to avoid issues when writting to netcdf. (#1304)</p></li>
+<li><p>Do not pass metadata “extent” from catalog in xarray objects to avoid issues when writing to netcdf. (#1304)</p></li>
 <li><p>Build and update functions call <cite>ModelComponent.cleanup</cite> and <cite>ModelComponent.finish_write</cite>. Stabilizing the write functionality and making sure that netCDF files can be overwritten when the source and destination are the same. (#778)</p></li>
 <li><p><cite>hydromt check</cite> has been updated to validate v1 data catalogs (#1265)</p></li>
 <li><p>All handling of log files is now done with the context manager <cite>hydromt._utils.log.to_file</cite>. This means that they are always closed by the the function that opened them. (#1272)</p></li>
@@ -755,7 +761,7 @@
 <li><p>support for dictionary like features on the DataCatalog have been removed. (#790)</p></li>
 <li><p>Support for using <cite>.ini</cite> and <cite>.toml</cite> files for configuration has been removed. (#791)</p></li>
 <li><p><cite>staticmaps</cite> and <cite>staticgeoms</cite> attributes on the <cite>Model</cite> object have been removed. (#845)</p></li>
-<li><p>Code refering to the unimplemented Network Model type has been removed (#871)</p></li>
+<li><p>Code referring to the unimplemented Network Model type has been removed (#871)</p></li>
 <li><p>Removed <cite>_API</cite>, <cite>.api</cite> property, <cite>test_api</cite> and other <cite>Model</cite> level conventions as they are now handled by the components. (#894)</p></li>
 <li><p>support for using aliases in the DataCatalog has been removed. (#987)</p></li>
 <li><p>support for <cite>storage_options</cite> in the DataCatalog and adapters has been removed. (#987)</p></li>
@@ -837,7 +843,7 @@
 </section>
 <section id="v0-9-4-2024-02-26">
 <h2>v0.9.4 (2024-02-26)<a class="headerlink" href="#v0-9-4-2024-02-26" title="Link to this heading">#</a></h2>
-<p>This release fixes a performance regression when reading geometry masks, relaxed warnings for empty raster datasets and updated the documention of the new hydromt commands.</p>
+<p>This release fixes a performance regression when reading geometry masks, relaxed warnings for empty raster datasets and updated the documentation of the new hydromt commands.</p>
 <section id="id39">
 <h3>Fixed<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -877,7 +883,7 @@
 </section>
 <section id="v0-9-2-2024-01-09">
 <h2>v0.9.2 (2024-01-09)<a class="headerlink" href="#v0-9-2-2024-01-09" title="Link to this heading">#</a></h2>
-<p>This release adds additional bug fixes for the meridian offset functinality, and improvements to the new CLI commands.</p>
+<p>This release adds additional bug fixes for the meridian offset functionality, and improvements to the new CLI commands.</p>
 <section id="id43">
 <h3>Added<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -1008,7 +1014,7 @@ call the corresponding model property  (e.g. <cite>Model.maps</cite>, <cite>Grid
 <section id="id52">
 <h3>Fixed<a class="headerlink" href="#id52" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>when a model component (eg maps, forcing, grid) is updated using the set_ methods, it will first be read to avoid loosing data. (PR #460)</p></li>
+<li><p>when a model component (eg maps, forcing, grid) is updated using the set_ methods, it will first be read to avoid losing data. (PR #460)</p></li>
 <li><p>open_geodataset with driver vector also works for other geometry type than points. (PR #509)</p></li>
 <li><p>overwrite model in update mode. (PR #534)</p></li>
 <li><p>fix stats.extremes methods for (dask) 3D arrays. (PR #505)</p></li>
@@ -1024,7 +1030,7 @@ call the corresponding model property  (e.g. <cite>Model.maps</cite>, <cite>Grid
 </section>
 <section id="v0-8-0-2023-07-18">
 <h2>v0.8.0 (2023-07-18)<a class="headerlink" href="#v0-8-0-2023-07-18" title="Link to this heading">#</a></h2>
-<p>This release contains several new features, including extreme value analysis, new generic methods for the <code class="docutils literal notranslate"><span class="pre">GridModel</span></code> class, setting variable attributes like units through the data catalog, and the ability to detect compatability issues between Datacatalog and HydroMT versions. It also includes a minor breaking change since now geometry masks are only set if the <cite>mask</cite> in <cite>raster.clip_geom</cite> is set to <cite>True</cite> to improve memory usage.</p>
+<p>This release contains several new features, including extreme value analysis, new generic methods for the <code class="docutils literal notranslate"><span class="pre">GridModel</span></code> class, setting variable attributes like units through the data catalog, and the ability to detect compatibility issues between Datacatalog and HydroMT versions. It also includes a minor breaking change since now geometry masks are only set if the <cite>mask</cite> in <cite>raster.clip_geom</cite> is set to <cite>True</cite> to improve memory usage.</p>
 <section id="id54">
 <h3>Added<a class="headerlink" href="#id54" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -1078,7 +1084,7 @@ Most prominently is the support for yml configuration files.</p>
 <h2>v0.7.0 (22 February 2023)<a class="headerlink" href="#v0-7-0-22-february-2023" title="Link to this heading">#</a></h2>
 <p>This release contains several major updates of the code. These following updates might require small changes to your code:</p>
 <ul class="simple">
-<li><p>Most noticeable is the change in the <code class="docutils literal notranslate"><span class="pre">hydromt</span> <span class="pre">build</span></code> CLI, where made the region argument optional and deprecated the resolution option. Futhermore, the user has to force existing folders to be overwritten when building new models.</p></li>
+<li><p>Most noticeable is the change in the <code class="docutils literal notranslate"><span class="pre">hydromt</span> <span class="pre">build</span></code> CLI, where made the region argument optional and deprecated the resolution option. Furthermore, the user has to force existing folders to be overwritten when building new models.</p></li>
 <li><p>We also did a major overhaul of the <code class="docutils literal notranslate"><span class="pre">GeoDataset</span></code> and the associated <code class="docutils literal notranslate"><span class="pre">.vector</span></code> assessor to support any type of vector geometries (before only points).</p></li>
 </ul>
 <p>More new features, including support for rotated grids, new cloud data catalogs and (caching of) tiled raster datasets and more details are listed below.</p>
@@ -1203,12 +1209,12 @@ in a generic way through the data/predefined_catalogs.yml file.</p></li>
 <section id="id68">
 <h3>Changed<a class="headerlink" href="#id68" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>splitted data_adapter.py into a  data_catalog and data_adapter submodule with py scripts per adapter</p></li>
+<li><p>split data_adapter.py into a  data_catalog and data_adapter submodule with py scripts per adapter</p></li>
 <li><p>Add rioxarray dependency to read raster data</p></li>
 <li><p>In build or update methods, the setup_config component is not forced to run first anymore but according to order of the components in the ini config (opt dict).</p></li>
 <li><p>In DataCatalog.get_RasterDataset &amp; DataCatalog.get_GeoDataset methods, variables can now also be a str as well as a list of strings.</p></li>
 <li><p>In DataCatalog.get_RasterDataset &amp; DataCatalog.get_GeoDataset methods, automatic renaming of single variable datasets based on the variables argument will be deprecated</p></li>
-<li><p>Interpolate missing values based on D4 neighbors of missing value cells only. This largely improves the performance without loosing accuracy.
+<li><p>Interpolate missing values based on D4 neighbors of missing value cells only. This largely improves the performance without losing accuracy.
 Changes have been observed when <cite>nearest</cite> method is used but this should not impact quality of the interpolation.</p></li>
 <li><p>New source_names argument to DataCatalog.to_yml</p></li>
 </ul>
@@ -1399,7 +1405,7 @@ or “from hydromt_xxx import xxxModel”.</p></li>
 <h3>Changed<a class="headerlink" href="#id88" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Changed the <strong>data-artifacts</strong> version to <strong>v0.0.4</strong>. This includes renaming from hydrom_merit to merit_hydro.</p></li>
-<li><p>moved binder to seperate folder with postBuild script</p></li>
+<li><p>moved binder to separate folder with postBuild script</p></li>
 <li><p>Bump Black version (formatting).</p></li>
 </ul>
 </section>
@@ -1423,7 +1429,7 @@ or “from hydromt_xxx import xxxModel”.</p></li>
 </section>
 <section id="v0-4-0-23-april-2021">
 <h2>v0.4.0 (23 April 2021)<a class="headerlink" href="#v0-4-0-23-april-2021" title="Link to this heading">#</a></h2>
-<p>This is the first stable release of hydroMT. Noticeable changes are the addition of the <code class="docutils literal notranslate"><span class="pre">deltares-data</span></code> flag, improvements with basin masking functionnalities, and the creation of examples notebooks available
+<p>This is the first stable release of hydroMT. Noticeable changes are the addition of the <code class="docutils literal notranslate"><span class="pre">deltares-data</span></code> flag, improvements with basin masking functionalities, and the creation of examples notebooks available
 in the documentation and in Binder.</p>
 <section id="id91">
 <h3>Added<a class="headerlink" href="#id91" title="Link to this heading">#</a></h3>

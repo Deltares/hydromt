@@ -1410,9 +1410,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    res : float</span>
 <span class="sd">        Resolution of the grid</span>
 <span class="sd">    dec_origin:</span>
-<span class="sd">        Number of signifiant numbers to round the origin points to.</span>
+<span class="sd">        Number of significant numbers to round the origin points to.</span>
 <span class="sd">    dec_rotation:</span>
-<span class="sd">        Number of signifiant numbers to round the rotation to.</span>
+<span class="sd">        Number of significant numbers to round the rotation to.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_azimuth</span><span class="p">(</span><span class="n">point1</span><span class="p">,</span> <span class="n">point2</span><span class="p">):</span>
@@ -1492,7 +1492,7 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">"res argument not defined, using resolution of "</span><span class="p">,</span>
+            <span class="s2">"res argument not defined, using resolution of "</span>
             <span class="sa">f</span><span class="s2">"hydrography data </span><span class="si">{</span><span class="n">da_hyd</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">res</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">da_hyd</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">res</span>

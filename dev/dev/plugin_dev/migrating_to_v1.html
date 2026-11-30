@@ -554,8 +554,8 @@ or <code class="docutils literal notranslate"><span class="pre">model.grid.write
 </tbody>
 </table>
 </div>
-<p>This change however means that you are now free to develop your own model components without having to re-use or adhere to the
-terminology of the core model. You can now also only re-use the core components that you actually need!</p>
+<p>This change however means that you are now free to develop your own model components without having to reuse or adhere to the
+terminology of the core model. You can now also only reuse the core components that you actually need!</p>
 <p>Check the custom objects implementation guide to see how to:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="custom_implementation/model.html#custom-model"><span class="std std-ref">add components to your model</span></a></p></li>
@@ -651,7 +651,7 @@ parse_region_mesh</p></td>
 <p>Some of the setup methods that were previously part of the <code class="docutils literal notranslate"><span class="pre">Model</span></code> class or of the
 <code class="docutils literal notranslate"><span class="pre">GridModel</span></code> and <code class="docutils literal notranslate"><span class="pre">MeshModel</span></code> subclasses have been removed and were not migrated to the
 new <code class="docutils literal notranslate"><span class="pre">GridComponent</span></code> or <code class="docutils literal notranslate"><span class="pre">MeshComponent</span></code>. The rationale behind this method is that users
-may not wish to always inherit all these methods when re-using core components.</p>
+may not wish to always inherit all these methods when reusing core components.</p>
 <p>However, the functionality of these methods has not been removed, and is still fully available in the
 <code class="docutils literal notranslate"><span class="pre">hydromt.model.processes.grid</span></code> and <code class="docutils literal notranslate"><span class="pre">hydromt.model.processes.mesh</span></code> submodules. So if you do
 wish to keep the same functionality as before, you can simply add a new setup method in your

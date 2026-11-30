@@ -918,7 +918,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        segmented by var, the keys of this dictionaires should be the</span>
 <span class="sd">        names of the variables.</span>
 <span class="sd">    concat_dim : str,</span>
-<span class="sd">        name of the dimension that will be created by concatinating</span>
+<span class="sd">        name of the dimension that will be created by concatenating</span>
 <span class="sd">        all of the supplied csv files.</span>
 <span class="sd">    filesystem : AbstractFileSystem | None, optional</span>
 <span class="sd">        fsspec filesystem to read the files from. None (default) means the</span>
@@ -966,7 +966,7 @@ window.runMermaid = runMermaid;</script>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">csv_index_name</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># could have done this in one giant boolean expression but throught</span>
+            <span class="c1"># could have done this in one giant boolean expression but thought</span>
             <span class="c1"># this was clearer</span>
             <span class="k">if</span> <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">csv_index_name</span> <span class="o">!=</span> <span class="s2">"index"</span><span class="p">:</span>
@@ -1029,9 +1029,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">filesystem</span><span class="p">:</span> <span class="n">AbstractFileSystem</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Open a gdal-readable file with rasterio based on.</span>
-
-<span class="sd">    :py:meth:`rioxarray.open_rasterio`, but return squeezed DataArray.</span>
+<span class="w">    </span><span class="sd">"""Open a gdal-readable file with rasterio based on :py:meth:`rioxarray.open_rasterio`, but return squeezed DataArray.</span>
 
 <span class="sd">    Arguments</span>
 <span class="sd">    ---------</span>
@@ -1043,15 +1041,14 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        Set nodata value if missing</span>
 <span class="sd">    chunks : int, tuple or dict, optional</span>
 <span class="sd">        Chunk sizes along each dimension, e.g., ``5``, ``(5, 5)`` or</span>
-<span class="sd">        ``{'x': 5, 'y': 5}``. If chunks is provided, it used to load the new</span>
+<span class="sd">        ``{'x': 5, 'y': 5}``. If chunks is provided, it is used to load the new</span>
 <span class="sd">        DataArray into a dask array.</span>
 <span class="sd">    filesystem : AbstractFileSystem | None, optional</span>
 <span class="sd">        fsspec filesystem to read the file from. None (default) means the local</span>
 <span class="sd">        filesystem, in which case the path is handed to GDAL as-is so that its</span>
 <span class="sd">        own drivers and fast paths keep working.</span>
 <span class="sd">    **kwargs:</span>
-<span class="sd">        key-word arguments are passed to :py:meth:`xarray.open_dataset` with</span>
-<span class="sd">        "rasterio" engine.</span>
+<span class="sd">        key-word arguments are passed to :py:meth:`rioxarray.open_rasterio`.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1124,8 +1121,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    dataset is a merge of the rasters.</span>
 <span class="sd">    If ``concat`` the DataArrays are concatenated along ``concat_dim`` returning a</span>
 <span class="sd">    Dataset with a single 3D DataArray.</span>
-<span class="sd">    If ``mosaic`` the DataArrays are concatenated along the spatial dimensions</span>
-<span class="sd">    using :py:meth:`~hydromt.raster.merge`.</span>
+<span class="sd">    If ``mosaic`` the DataArrays are concatenated along the the spatial dimensions</span>
+<span class="sd">    using :py:meth:`~hydromt.gis.raster_utils.merge`.</span>
 
 <span class="sd">    Arguments</span>
 <span class="sd">    ---------</span>
@@ -1138,9 +1135,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        extension in a path pattern: ``&lt;prefix&gt;&lt;*name&gt;&lt;postfix&gt;.&lt;extension&gt;``</span>
 <span class="sd">    chunks: int, tuple or dict, optional</span>
 <span class="sd">        Chunk sizes along each dimension, e.g., 5, (5, 5) or {'x': 5, 'y': 5}.</span>
-<span class="sd">        If chunks is provided, it used to load the new DataArray into a dask array.</span>
+<span class="sd">        If chunks is provided, it is used to load the new DataArray into a dask array.</span>
 <span class="sd">    concat: bool, optional</span>
-<span class="sd">        If True, concatenate raster along ``concat_dim``. We destinguish the following</span>
+<span class="sd">        If True, concatenate raster along ``concat_dim``. We distinguish the following</span>
 <span class="sd">        filenames from which the numerical index and variable name are inferred, where</span>
 <span class="sd">        the variable name is based on the first raster.</span>
 <span class="sd">        ``&lt;name&gt;_&lt;index&gt;.&lt;extension&gt;``</span>
@@ -1148,23 +1145,23 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        ``&lt;name&gt;&lt;index&gt;.&lt;extension&gt;``</span>
 <span class="sd">        ``&lt;name&gt;.&lt;extension&gt;`` (index based on order)</span>
 <span class="sd">    concat_dim: str, optional</span>
-<span class="sd">        Dimension name of concatenate index, by default 'dim0'</span>
+<span class="sd">        Dimension name of the concatenation index, by default 'dim0'</span>
 <span class="sd">    mosaic: bool, optional</span>
 <span class="sd">        If True create mosaic of several rasters. The variable is named based on</span>
-<span class="sd">        variable name infered from the first raster.</span>
+<span class="sd">        variable name inferred from the first raster.</span>
 <span class="sd">    mosaic_kwargs: dict, optional</span>
 <span class="sd">        Mosaic key_word arguments to unify raster crs and/or resolution. See</span>
-<span class="sd">        :py:meth:`hydromt.merge.merge` for options.</span>
+<span class="sd">        :py:meth:`hydromt.gis.raster_utils.merge` for options.</span>
 <span class="sd">    filesystem : AbstractFileSystem | None, optional</span>
 <span class="sd">        fsspec filesystem to read the files from. None (default) means the local</span>
 <span class="sd">        filesystem.</span>
 <span class="sd">    **kwargs:</span>
-<span class="sd">        key-word arguments are passed to :py:meth:`hydromt.raster.open_raster`</span>
+<span class="sd">        key-word arguments are passed to :py:meth:`hydromt.readers.open_raster`</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    data : DataSet</span>
-<span class="sd">        The newly created DataSet.</span>
+<span class="sd">    data : Dataset</span>
+<span class="sd">        The newly created Dataset.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">concat</span> <span class="ow">and</span> <span class="n">mosaic</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only one of 'mosaic' or 'concat' can be True."</span><span class="p">)</span>
@@ -1360,7 +1357,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        Field name to hold the file path/location to the indexed rasters</span>
 <span class="sd">    mosaic_kwargs: dict, optional</span>
 <span class="sd">        Mosaic key_word arguments to unify raster crs and/or resolution. See</span>
-<span class="sd">        :py:meth:`~hydromt.merge.merge()` for options.</span>
+<span class="sd">        :py:meth:`~hydromt.gis.raster_utils.merge()` for options.</span>
 <span class="sd">    filesystem : AbstractFileSystem | None, optional</span>
 <span class="sd">        fsspec filesystem to read the tile index and the tiles from. None</span>
 <span class="sd">        (default) means the local filesystem.</span>
@@ -1403,7 +1400,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">ds_out</span> <span class="o">=</span> <span class="n">ds_out</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">clip_geom</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"."</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">basename</span><span class="p">(</span><span class="n">tindex_path</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
     <span class="n">ds_out</span> <span class="o">=</span> <span class="n">ds_out</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="n">ds_out</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">vars</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">name</span><span class="p">})</span>
-    <span class="c1"># dataset to be consitent with open_mfraster</span>
+    <span class="c1"># dataset to be consistent with open_mfraster</span>
     <span class="k">return</span> <span class="n">attach_closers</span><span class="p">(</span><span class="n">ds_out</span><span class="p">,</span> <span class="n">closers</span><span class="p">)</span></div>
 
 

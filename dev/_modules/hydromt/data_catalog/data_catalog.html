@@ -1431,7 +1431,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">processor</span><span class="o">=</span><span class="n">pooch</span><span class="o">.</span><span class="n">Unzip</span><span class="p">(</span><span class="n">extract_dir</span><span class="o">=</span><span class="n">root</span><span class="p">))</span>
         <span class="k">elif</span> <span class="n">Path</span><span class="p">(</span><span class="n">archive_uri</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s2">".gz"</span><span class="p">:</span>
             <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">processor</span><span class="o">=</span><span class="n">pooch</span><span class="o">.</span><span class="n">Untar</span><span class="p">(</span><span class="n">extract_dir</span><span class="o">=</span><span class="n">root</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">archive_uri</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>  <span class="c1"># check if arhive is a local file</span>
+        <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">archive_uri</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>  <span class="c1"># check if archive is a local file</span>
             <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">donwloader</span><span class="o">=</span><span class="n">_copy_file</span><span class="p">)</span>
         <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
             <span class="n">archive_uri</span><span class="p">,</span>
@@ -2214,7 +2214,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            of the dataset is returned. If not None, must be parsable by TimeRange.create,</span>
 <span class="sd">            by default None</span>
 <span class="sd">        single_var_as_array : bool, optional</span>
-<span class="sd">            Wether to return a xr.DataArray if the dataset consists of a single variable,</span>
+<span class="sd">            Whether to return a xr.DataArray if the dataset consists of a single variable,</span>
 <span class="sd">            by default True</span>
 <span class="sd">        provider : Optional[str], optional</span>
 <span class="sd">            Specifies a data provider, by default None</span>
@@ -2291,7 +2291,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Unknown raster data type "</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">data_like</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
 
-        <span class="c1"># This isnt briliant but works the best at this stage</span>
+        <span class="c1"># This isn't brilliant but works the best at this stage</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span> <span class="n">RasterioDriver</span><span class="p">):</span>
             <span class="n">source</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">cache</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span>
             <span class="n">source</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">cache_root</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache_dir</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
@@ -2480,7 +2480,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            of the dataset is returned. If not None, must be parsable by TimeRange.create,</span>
 <span class="sd">            by default None</span>
 <span class="sd">        single_var_as_array : bool, optional</span>
-<span class="sd">            Wether to return a xr.DataArray if the dataset consists of a single variable,</span>
+<span class="sd">            Whether to return a xr.DataArray if the dataset consists of a single variable,</span>
 <span class="sd">            by default True</span>
 <span class="sd">        provider : Optional[str], optional</span>
 <span class="sd">            Specifies a data provider, by default None</span>
@@ -2601,7 +2601,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            of the dataset is returned. If not None, must be parsable by TimeRange.create,</span>
 <span class="sd">            by default None</span>
 <span class="sd">        single_var_as_array : bool, optional</span>
-<span class="sd">            Wether to return a xr.DataArray if the dataset consists of a single variable,</span>
+<span class="sd">            Whether to return a xr.DataArray if the dataset consists of a single variable,</span>
 <span class="sd">            by default True</span>
 <span class="sd">        provider : Optional[str], optional</span>
 <span class="sd">            Specifies a data provider, by default None</span>
@@ -2842,7 +2842,7 @@ window.runMermaid = runMermaid;</script>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
                     <span class="c1"># numbers are pretty much always a version here,</span>
                     <span class="c1"># and we need strings, so just cast to string when</span>
-                    <span class="c1"># we encoutner a number. not the pretties,</span>
+                    <span class="c1"># we encounter a number. not the pretties,</span>
                     <span class="c1"># but it will have to do for now.</span>
                     <span class="n">source</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
             <span class="n">data_list</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">source</span><span class="p">))</span>

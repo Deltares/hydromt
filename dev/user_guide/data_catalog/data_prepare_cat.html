@@ -566,7 +566,7 @@ of the roots will be used, so all data should still be located in the same folde
 tree.</p></li>
 <li><p><strong>version</strong> (recommended): data catalog version</p></li>
 <li><p><strong>hydromt_version</strong> (recommended): range of hydromt version that can read this
-catalog. Format should be acording to <a class="reference external" href="https://peps.python.org/pep-0440/#version-specifiers">PEP 440</a>.</p></li>
+catalog. Format should be according to <a class="reference external" href="https://peps.python.org/pep-0440/#version-specifiers">PEP 440</a>.</p></li>
 <li><p><strong>category</strong> (optional): used if all data source in catalog belong to the same
 category. Usual categories within HydroMT are <em>geography</em>, <em>topography</em>,
 <em>hydrography</em>, <em>meteo</em>, <em>landuse</em>, <em>ocean</em>, <em>socio-economic</em>, <em>observed data</em> but the
@@ -731,7 +731,7 @@ also possible.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-0">
-HydroMT worflow file (CLI)</label><div class="sd-tab-content docutils">
+HydroMT workflow file (CLI)</label><div class="sd-tab-content docutils">
 <p>Example 1:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setup_region</span><span class="p">:</span>
@@ -769,7 +769,7 @@ Python API</label><div class="sd-tab-content docutils">
 <span class="c1"># get a 2020 version. This will return the 2020 version from the last provider (aws)</span>
 <span class="n">ds</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">get_rasterdataset</span><span class="p">(</span><span class="s2">"esa_worldcover"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="mi">2020</span><span class="p">)</span>
 <span class="c1"># get a 2021 version. This will return the 2021 version from the local provider as</span>
-<span class="c1"># this verion is not available from aws .</span>
+<span class="c1"># this version is not available from aws .</span>
 <span class="n">ds</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">get_rasterdataset</span><span class="p">(</span><span class="s2">"esa_worldcover"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="mi">2021</span><span class="p">)</span>
 <span class="c1"># get the 2020 version from the local provider</span>
 <span class="n">ds</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">get_rasterdataset</span><span class="p">(</span><span class="s2">"esa_worldcover"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"local"</span><span class="p">)</span>
