@@ -933,7 +933,9 @@ def test_vectormodel(vector_model, tmp_path: Path, mocker: MockerFixture, geodf)
     assert equal, errors
 
 
-def test_vectormodel_vector(vector_model_no_defaults, tmp_path: Path, geoda, session_rng: np.random.Generator):
+def test_vectormodel_vector(
+    vector_model_no_defaults, tmp_path: Path, geoda, session_rng: np.random.Generator
+):
     # test set vector
     testds = vector_model_no_defaults.vector.data.copy()
     vector_component = cast(VectorComponent, vector_model_no_defaults.vector)
