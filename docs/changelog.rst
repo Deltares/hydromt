@@ -34,6 +34,9 @@ Fixed
 - ``writers.write_nc`` with ``gdal_compliant=True`` no longer raises a ``KeyError`` for rotated grids. (#1564)
 - ``read_workflow_yaml`` only makes values that look like a path (with a directory part or a file extension) absolute, so a data catalog source with the same name as a file or folder next to the workflow file is no longer read as that path.
 - ``ModelRoot`` pointing to a file (e.g. a model config file) no longer raises ``NotADirectoryError`` when the root is changed with ``set`` or when the object is garbage collected. Cleanup now only removes empty directories. (#1400)
+- A per-variable ``nodata`` mapping in a RasterDataset catalog entry is now applied to each variable, instead of being skipped as a non-numeric nodata value.
+- The workaround for the recursive ``sys.excepthook`` bug now only applies to rasterio 1.5.0, which is the only affected version.
+- Upgrading a v0 data catalog renames the ``fn_data`` option of GeoDataset vector sources to ``data_path``, so the upgraded source still reads its time series file (#1558).
 
 
 v1.4.1 (2026-08-06)
