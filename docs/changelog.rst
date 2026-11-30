@@ -31,6 +31,7 @@ Fixed
 - ``readers.open_mfraster`` now closes the file handles it already opened when reading a later file fails, instead of leaking them.
 - ``readers.open_raster_from_tindex`` no longer silently drops tiles whose location in the tile index is an absolute path, and reads the tile index itself through the given filesystem.
 - ``writers.write_nc`` with ``gdal_compliant=True`` no longer raises a ``KeyError`` for rotated grids. (#1564)
+- ``read_workflow_yaml`` only makes values that look like a path (with a directory part or a file extension) absolute, so a data catalog source with the same name as a file or folder next to the workflow file is no longer read as that path.
 
 
 v1.4.1 (2026-08-06)
