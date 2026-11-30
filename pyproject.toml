@@ -418,13 +418,13 @@ min-py312 = { features = ["py312", "test"], solve-group = "py312" }
 
 
 [tool.codespell]
-skip = "*.lock,./joss_paper,hydromt-core-sbom.json"
+skip = "*.lock,joss_paper/*,hydromt-core-sbom.json"
 ignore-words-list = [
-    "ETo",
-    "fo",
-    "implementors",
-    "Linke",
-    "nd",
-    "slippy",
-    "wth",
+	"ETo",
+	"fo",
+	"implementors",
+	"Linke",
+	"nd",
+	"slippy",
+	"wth",
 ]
