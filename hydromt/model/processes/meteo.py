@@ -1,4 +1,4 @@
-"""Implementaion of forcing workflows."""
+"""Implementation of forcing workflows."""
 
 import logging
 import re
@@ -91,7 +91,7 @@ def precip(
             clim = clim.rename({clim.raster.dim0: "month"})
         if clim["month"].size != 12:
             raise ValueError("Precip climatology does not contain 12 months.")
-        # set missings to NaN
+        # set missing to NaN
         clim = clim.raster.mask_nodata()
         assert clim is not None
         # calculate downscaling multiplication factor
