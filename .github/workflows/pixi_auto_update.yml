@@ -16,7 +16,7 @@ jobs:
       - name: Set up pixi
         uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          pixi-version: "v0.76.0"
+          pixi-version: v0.84.2
           run-install: false
       - name: Update lockfiles
         id: update
