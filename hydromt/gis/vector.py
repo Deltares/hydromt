@@ -492,7 +492,7 @@ class GeoBase(XGeoBase):
         ----------
         ogr_compliant: bool, optional
             Whether to create a OGR compliant Dataset/Array
-            see :py:meth:`~hydromt.vector.GeoBase.ogr_compliant` for more details.
+            see :py:meth:`~hydromt.gis.vector.GeoBase.ogr_compliant` for more details.
         reducer : callable, optional
             method by which multidimensional data is reduced to 1 dimensional
             e.g. numpy.mean
@@ -579,7 +579,7 @@ class GeoBase(XGeoBase):
         geometry = self.geometry.to_crs(pyproj.CRS.from_user_input(dst_crs))
         return self.update_geometry(geometry)
 
-    # Constructers
+    # Constructors
     # i.e. from other datatypes or files
 
     ## Output methods
@@ -651,7 +651,7 @@ class GeoBase(XGeoBase):
         ogr_compliant : bool
             write the netCDF4 file in an ogr compliant format
             This makes it readable as a vector file in e.g. QGIS
-            see :py:meth:`~hydromt.vector.GeoBase.ogr_compliant` for more details.
+            see :py:meth:`~hydromt.gis.vector.GeoBase.ogr_compliant` for more details.
         reducer : callable, optional
             Method by which multidimensional data is reduced to 1 dimensional
             e.g. numpy.mean
@@ -682,7 +682,7 @@ class GeoBase(XGeoBase):
         ogr_compliant : bool
             write the netCDF4 file in an ogr compliant format
             This makes it readable as a vector file in e.g. QGIS
-            see :py:meth:`~hydromt.vector.GeoBase.ogr_compliant` for more details.
+            see :py:meth:`~hydromt.gis.vector.GeoBase.ogr_compliant` for more details.
         reducer : callable, optional
             Method by which multidimensional data is reduced to 1 dimensional
             e.g. numpy.mean
@@ -717,7 +717,7 @@ class GeoDataArray(GeoBase):
 
         Parameters
         ----------
-        nodata : float, int, opional
+        nodata : float, int, optional
             nodata value
         """
         # Only numerical nodata values are supported
@@ -885,7 +885,7 @@ class GeoDataset(GeoBase):
     # Will probably be deleted in the future but now needed for compatibility
     @property
     def vars(self) -> list[str]:
-        """list: Returns non-coordinate varibles."""
+        """list: Returns non-coordinate variables."""
         return list(self._obj.data_vars.keys())
 
     # Internal conversion and selection methods

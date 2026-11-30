@@ -39,7 +39,7 @@ def flwdir_from_da(
     """Parse dataarray to flow direction raster object.
 
     If a mask coordinate is present this will be passed
-    on the the pyflwdir.from_array method.
+    on the pyflwdir.from_array method.
 
     Parameters
     ----------
@@ -325,7 +325,7 @@ def reproject_hydrography_like(
     river_upa: float, optional
         Minimum upstream area threshold [km2] for inflowing rivers, by default 5 km2
     river_len: float, optional
-        Mimimum distance from river outlet for inflowing river location,
+        Minimum distance from river outlet for inflowing river location,
         by default 1000 m.
     uparea_name, flwdir_name : str, optional
         Name of upstream area (default "uparea") and flow direction ("flwdir") variables
@@ -373,7 +373,7 @@ def reproject_hydrography_like(
     elvsyn_reproj.raster.set_crs(crs)
     elvsyn_reproj.raster.set_nodata(nodata)
     # get flow directions based on reprojected synthetic elevation
-    logger.info("Deriving flow direction from reprojected synthethic elevation.")
+    logger.info("Deriving flow direction from reprojected synthetic elevation.")
     da_flw1 = d8_from_dem(elvsyn_reproj, **kwargs)
     flwdir = flwdir_from_da(da_flw1, ftype="d8", mask=elv_mask)
     # find source river cells outside destination grid bbox
@@ -535,7 +535,7 @@ def stream_map(ds, *, stream=None, **stream_kwargs):
     ds : xarray.Dataset
         dataset containing all maps for stream criteria
     stream: 2D array of bool, optional
-        Initial mask of stream cells. If a stream if provided, it is combined with the
+        Initial mask of stream cells. If a stream is provided, it is combined with the
         threshold based map using a logical AND operation.
     stream_kwargs : dict, optional
         Parameter: minimum threshold pairs to define streams.
@@ -592,9 +592,9 @@ def basin_map(
     stream: 2D array of bool, optional
         Mask of stream cells used to snap outlets to, by default None
     stream_kwargs : dict, optional
-        Parameter-treshold pairs to define streams. Multiple threshold will be combined
-        using a logical_and operation. If a stream if provided, it is combined with the
-        threshhold based map as well.
+        Parameter-threshold pairs to define streams. Multiple threshold will be combined
+        using a logical_and operation. If a stream is provided, it is combined with the
+        threshold based map as well.
 
     Returns
     -------
@@ -657,7 +657,7 @@ def clip_basins(
     flwdir_name : str, optional
         name of flow direction DataArray, by default 'flwdir'
     kwargs : key-word arguments
-        Keyword arguments based to the :py:meth:`~hydromt.flw.basin_map` method.
+        Keyword arguments based to the :py:meth:`~hydromt.gis.flw.basin_map` method.
 
     Returns
     -------
