@@ -461,6 +461,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">readers.open_raster</span></code> no longer returns a DataArray backed by a closed file handle when reading from a remote filesystem. The handle stays open for as long as the DataArray lives and is closed when the DataArray - or the Dataset returned by <code class="docutils literal notranslate"><span class="pre">readers.open_mfraster</span></code> and <code class="docutils literal notranslate"><span class="pre">readers.open_raster_from_tindex</span></code> - is closed. Remote rasters are still read lazily.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">readers.open_mfraster</span></code> now closes the file handles it already opened when reading a later file fails, instead of leaking them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">readers.open_raster_from_tindex</span></code> no longer silently drops tiles whose location in the tile index is an absolute path, and reads the tile index itself through the given filesystem.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_workflow_yaml</span></code> only makes values that look like a path (with a directory part or a file extension) absolute, so a data catalog source with the same name as a file or folder next to the workflow file is no longer read as that path.</p></li>
 </ul>
 </section>
 </section>

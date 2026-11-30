@@ -1918,9 +1918,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    defaults : dict, optional</span>
 <span class="sd">        Nested dictionary with default options, by default dict()</span>
 <span class="sd">    abs_path : bool, optional</span>
-<span class="sd">        If True, parse string values to an absolute path if the a file or folder</span>
-<span class="sd">        with that name (string value) relative to the config file exist,</span>
-<span class="sd">        by default True</span>
+<span class="sd">        If True, parse string values that look like a path (with a directory part</span>
+<span class="sd">        or a file extension) to an absolute path if a file or folder with that</span>
+<span class="sd">        name relative to the config file exists, by default True</span>
 <span class="sd">    skip_abspath_sections: list</span>
 <span class="sd">        These sections are not evaluated for absolute paths if abs_path=True,</span>
 <span class="sd">        by default ["setup_config"]</span>
@@ -1979,9 +1979,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    defaults : dict[str, Any] | None, optional</span>
 <span class="sd">        Nested dictionary with default options, by default None</span>
 <span class="sd">    abs_path : bool, optional</span>
-<span class="sd">        If True, parse string values to an absolute path if the a file or folder</span>
-<span class="sd">        with that name (string value) relative to the config file exist,</span>
-<span class="sd">        by default False</span>
+<span class="sd">        If True, parse string values that look like a path (with a directory part</span>
+<span class="sd">        or a file extension) to an absolute path if a file or folder with that</span>
+<span class="sd">        name relative to the config file exists, by default False</span>
 <span class="sd">    skip_abspath_sections: list[str] | None, optional</span>
 <span class="sd">        These sections are not evaluated for absolute paths if abs_path=True,</span>
 <span class="sd">        by default ["setup_config"]</span>
