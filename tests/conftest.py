@@ -420,7 +420,6 @@ def geods(geoda):
 
 @pytest.fixture
 def demda(session_rng: np.random.Generator):
-    # used to be np.random.seed(11)
     da = xr.DataArray(
         data=session_rng.random((15, 10)),
         dims=("y", "x"),
@@ -435,7 +434,6 @@ def demda(session_rng: np.random.Generator):
 @pytest.fixture
 def lulcda(session_rng: np.random.Generator):
     """Imitate VITO land use land cover data."""
-    # used to be np.random.seed(11)
     da = xr.DataArray(
         # vito lulc classes
         data=session_rng.choice([20, 30, 40, 110], size=(15, 10)),
@@ -488,7 +486,6 @@ def hydds(flwda, flwdir):
 
 @pytest.fixture
 def obsda(session_rng: np.random.Generator):
-    # used to be np.random.seed(12345)
     da = xr.DataArray(
         data=session_rng.random(size=365) * 100,
         dims=("time"),
@@ -521,7 +518,6 @@ def raster_ds(session_rng: np.random.Generator):
 
 @pytest.fixture
 def ts_extremes(session_rng: np.random.Generator):
-    # used to be np.random.seed(12345)
     normal = pd.DataFrame(
         session_rng.random(size=(365 * 100, 2)) * 100,
         index=pd.date_range(start="2020-01-01", periods=365 * 100, freq="1D"),

@@ -315,9 +315,7 @@ def test_peaks_eva_3d_dask(session_rng: np.random.Generator):
 
 def test_aic_bic_aicc(session_rng: np.random.Generator):
     # create a gumb test dataset with scipy seed
-    # used to be np.random.seed(1234)
     x = scipy.stats.gumbel_r.rvs(loc=100, scale=20, size=100, random_state=session_rng)
-
     params = extremes.lmoment_fit(x, distribution="gumb")
     with pytest.raises(ValueError, match="Unknown distribution"):
         extremes.lmoment_fit(x, distribution="unknown")
@@ -345,7 +343,6 @@ def test_get_return_periods():
 
 
 def test_lmoment_ci(session_rng: np.random.Generator):
-    # np.random.seed(1234)
     rps = np.array([1.5, 5, 10, 25, 50, 100, 250, 500])
     x = scipy.stats.gumbel_r.rvs(loc=100, scale=20, size=15, random_state=session_rng)
     ci = extremes.lmoment_ci(x, distribution="gumb", nsample=10)
