@@ -870,6 +870,11 @@ class XRasterBase(XGeoBase):
         ----------
         gdf : geopandas.GeoDataFrame
             GeoDataFrame with geometries
+        sampling_strategy : {'centroid', 'representative_point'}, optional
+            Method to get point location from geometry.
+            'centroid': use geometry centroid
+            'representative_point': use geometry representative point.
+            By default 'representative_point'
         stats : str, list of str, callable, optional
             Statistics to compute from raster values, options include
             {'mean', 'min', 'max', 'sum', 'std', 'median'}.
@@ -877,11 +882,6 @@ class XRasterBase(XGeoBase):
             Only applicable when raster has multiple bands (e.g. time series).
             If the raster has a single band, the sampled value is returned directly, ignoring stats.
             By default None
-        sampling_strategy : {'centroid', 'representative_point'}, optional
-            Method to get point location from geometry.
-            'centroid': use geometry centroid
-            'representative_point': use geometry representative point.
-            By default 'representative_point'
         variables : list of str, optional
             List of variable names to sample from dataset. If None, all variables
             are sampled. By default None
