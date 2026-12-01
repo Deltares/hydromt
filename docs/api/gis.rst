@@ -131,6 +131,7 @@ Sampling and zonal stats
    :toctree: ../_generated
 
    DataArray.raster.sample
+   DataArray.raster.sample_geoms
    DataArray.raster.zonal_stats
 
 
