@@ -16,6 +16,7 @@ from pystac import MediaType
 
 from hydromt.data_catalog.adapters.rasterdataset import RasterDatasetAdapter
 from hydromt.data_catalog.drivers import RasterDatasetDriver
+from hydromt.data_catalog.drivers.raster import RasterioDriver
 from hydromt.data_catalog.sources.data_source import DataSource
 from hydromt.data_catalog.uri_resolvers import ConventionResolver
 from hydromt.error import NoDataStrategy, exec_nodata_strat
@@ -154,6 +155,22 @@ class RasterDatasetSource(DataSource):
             return None
 
         file_path = Path(file_path)
+        adapter = self.data_adapter
+        if (
+            isinstance(driver, RasterioDriver)
+            and "*" in file_path.name
+            and (isinstance(ds, xr.Dataset) or ds.ndim == 2)
+        ):
+            # Rasterio reads each variable under its full filename stem. The
+            # exported files contain the names after the source adapter ran.
+            stem = file_path.stem
+            if isinstance(ds, xr.Dataset):
+                names = ds.data_vars
+            else:
+                names = [ds.name]
+                file_path = file_path.with_stem(stem.replace("*", ds.name))
+            rename = {stem.replace("*", name): name for name in names if stem != "*"}
+            adapter = adapter.model_copy(update={"rename": rename})
 
         dest_path = driver.write(
             file_path,
@@ -166,6 +183,7 @@ class RasterDatasetSource(DataSource):
             "uri": dest_path.as_posix(),
             "root": None,
             "driver": driver,
+            "data_adapter": adapter,
         }
 
         return self.model_copy(update=update)
