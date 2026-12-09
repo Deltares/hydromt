@@ -42,7 +42,9 @@ class TestRasterDatasetAdapter:
         ds = adapter.transform(
             example_raster_ds,
             metadata=SourceMetadata(),
-            mask=gpd.GeoSeries(box(*example_raster_ds.raster.bounds)).set_crs(4326),
+            mask=gpd.GeoDataFrame(
+                geometry=[box(*example_raster_ds.raster.bounds)], crs=4326
+            ),
         )
         assert np.all(ds == example_raster_ds)
 

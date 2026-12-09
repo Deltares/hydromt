@@ -256,7 +256,13 @@ class RasterDatasetAdapter(DataAdapterBase):
 
             # Clip the data specifically to the mask
             logger.debug(f"Clip to mask with bounds [{bbox_str}] (epsg:{epsg}))")
-            ds = ds.raster.clip_geom(mask, align=align, buffer=buffer)
+            ds = ds.raster.clip_geom(
+                mask,
+                align=align,
+                buffer=buffer,
+                mask=True,
+                all_touched=True,
+            )
             if _has_no_data(ds):
                 exec_nodata_strat("No data left after bbox clipping.", handle_nodata)
                 return None
