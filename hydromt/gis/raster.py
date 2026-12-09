@@ -1195,9 +1195,7 @@ class XRasterBase(XGeoBase):
         if geom.crs is not None and self.crs is not None and geom.crs != self.crs:
             bbox = rasterio.warp.transform_bounds(geom.crs, self.crs, *bbox)
         obj_clip = self.clip_bbox(bbox, align=align, buffer=buffer)
-        if obj_clip[obj_clip.raster.y_dim].size == 1:
-            ...
-        if min(obj_clip.sizes.values()) == 0:
+        if min(obj_clip.raster.shape) <= 1:
             return obj_clip
         if mask:  # set nodata values outside geometry
             obj_clip = obj_clip.assign_coords(
