@@ -42,7 +42,9 @@ class TestRasterDatasetAdapter:
         ds = adapter.transform(
             example_raster_ds,
             metadata=SourceMetadata(),
-            mask=gpd.GeoSeries(box(*example_raster_ds.raster.bounds)).set_crs(4326),
+            mask=gpd.GeoDataFrame(
+                geometry=[box(*example_raster_ds.raster.bounds)], crs=4326
+            ),
         )
         assert np.all(ds == example_raster_ds)
 
@@ -69,7 +71,7 @@ class TestRasterDatasetAdapter:
         xmid, ymid = (xmin + xmax) / 2, (ymin + ymax) / 2
         sizex, sizey = (xmax - xmin) / 4, (ymax - ymin) / 4
         mask_geom = box(xmid - sizex, ymid - sizey, xmid + sizex, ymid + sizey)
-        mask = gpd.GeoSeries([mask_geom], crs=4326)
+        mask = gpd.GeoDataFrame(geometry=[mask_geom], crs=4326)
 
         ds = adapter.transform(
             example_raster_ds,
@@ -105,7 +107,7 @@ class TestRasterDatasetAdapter:
         xmid, ymid = (xmin + xmax) / 2, (ymin + ymax) / 2
         sizex, sizey = (xmax - xmin) / 4, (ymax - ymin) / 4
         mask_geom = box(xmid - sizex, ymid - sizey, xmid + sizex, ymid + sizey)
-        mask = gpd.GeoSeries([mask_geom], crs=4326)
+        mask = gpd.GeoDataFrame(geometry=[mask_geom], crs=4326)
 
         buffer_cells = 2
         ds = adapter.transform(
@@ -148,9 +150,11 @@ class TestRasterDatasetAdapter:
 
     def test_transform_nodata(self, example_raster_ds: xr.Dataset):
         adapter = RasterDatasetAdapter()
-        mask = gpd.GeoSeries.from_wkt(
-            ["POLYGON ((40 50, 41 50, 41 51, 40 51, 40 50))"]
-        ).set_crs(4326)
+        mask = (
+            gpd.GeoSeries.from_wkt(["POLYGON ((40 50, 41 50, 41 51, 40 51, 40 50))"])
+            .set_crs(4326)
+            .to_frame()
+        )
         with pytest.raises(NoDataException):
             adapter.transform(example_raster_ds, metadata=SourceMetadata(), mask=mask)
         ds = adapter.transform(

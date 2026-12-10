@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional, cast
 
 import numpy as np
 import pyproj
+import shapely.geometry as sg
 import xarray as xr
 from pyproj import CRS
 
@@ -254,9 +255,19 @@ class RasterDatasetAdapter(DataAdapterBase):
                     f"Dataset [{w}, {s}, {e}, {n}] does not fully cover bbox [{bbox_str}]"
                 )
 
+            # Get a quick bbox flag
+            geom = mask.geometry.iloc[0] if hasattr(mask, "geometry") else mask.iloc[0]
+            is_bbox = len(mask) == 1 and geom.equals(sg.box(*mask.total_bounds))
+
             # Clip the data specifically to the mask
             logger.debug(f"Clip to mask with bounds [{bbox_str}] (epsg:{epsg}))")
-            ds = ds.raster.clip_geom(mask, align=align, buffer=buffer)
+            ds = ds.raster.clip_geom(
+                mask,
+                align=align,
+                buffer=buffer,
+                mask=not is_bbox,
+                all_touched=True,
+            )
             if _has_no_data(ds):
                 exec_nodata_strat("No data left after bbox clipping.", handle_nodata)
                 return None
