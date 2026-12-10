@@ -784,6 +784,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyproj</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sg</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyproj</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRS</span>
 
@@ -1036,9 +1037,19 @@ window.runMermaid = runMermaid;</script>
                     <span class="sa">f</span><span class="s2">"Dataset [</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">] does not fully cover bbox [</span><span class="si">{</span><span class="n">bbox_str</span><span class="si">}</span><span class="s2">]"</span>
                 <span class="p">)</span>
 
+            <span class="c1"># Get a quick bbox flag</span>
+            <span class="n">geom</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="s2">"geometry"</span><span class="p">)</span> <span class="k">else</span> <span class="n">mask</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">is_bbox</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">geom</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">sg</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="o">*</span><span class="n">mask</span><span class="o">.</span><span class="n">total_bounds</span><span class="p">))</span>
+
             <span class="c1"># Clip the data specifically to the mask</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Clip to mask with bounds [</span><span class="si">{</span><span class="n">bbox_str</span><span class="si">}</span><span class="s2">] (epsg:</span><span class="si">{</span><span class="n">epsg</span><span class="si">}</span><span class="s2">))"</span><span class="p">)</span>
-            <span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">clip_geom</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="n">align</span><span class="p">,</span> <span class="n">buffer</span><span class="o">=</span><span class="n">buffer</span><span class="p">)</span>
+            <span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">clip_geom</span><span class="p">(</span>
+                <span class="n">mask</span><span class="p">,</span>
+                <span class="n">align</span><span class="o">=</span><span class="n">align</span><span class="p">,</span>
+                <span class="n">buffer</span><span class="o">=</span><span class="n">buffer</span><span class="p">,</span>
+                <span class="n">mask</span><span class="o">=</span><span class="ow">not</span> <span class="n">is_bbox</span><span class="p">,</span>
+                <span class="n">all_touched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
             <span class="k">if</span> <span class="n">_has_no_data</span><span class="p">(</span><span class="n">ds</span><span class="p">):</span>
                 <span class="n">exec_nodata_strat</span><span class="p">(</span><span class="s2">"No data left after bbox clipping."</span><span class="p">,</span> <span class="n">handle_nodata</span><span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
