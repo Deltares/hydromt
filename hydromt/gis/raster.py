@@ -1156,26 +1156,38 @@ class XRasterBase(XGeoBase):
             obj = obj.raster.mask(obj.coords["mask"])
         return obj
 
-    def clip_geom(self, geom, align=None, buffer=0, mask=False):
+    def clip_geom(
+        self,
+        geom: gpd.GeoDataFrame,
+        align: float = None,
+        buffer: int = 0,
+        mask: bool = False,
+        all_touched: bool = False,
+    ):
         """Clip object to bounding box of the geometry.
 
         Arguments
         ---------
-        geom : geopandas.GeoDataFrame/Series,
+        geom : geopandas.GeoDataFrame,
             A geometry defining the area of interest.
         align : float, optional
-            Resolution to align the bounding box, by default None
+            Resolution to align the bounding box, by default None.
         buffer : int, optional
             Buffer around the bounding box expressed in resolution multiplicity,
-            by default 0
+            by default 0.
         mask: bool, optional
             Mask values outside geometry with the raster nodata value,
             and add a "mask" coordinate with the rasterize geometry mask.
+            By default False.
+        all_touched : bool, optional
+            Whether to keep all cells touched by the geometry mask, i.e. not only
+            those where the centroid is covered by the mask. This is only applicable
+            when `mask` is set to True. By default False.
 
         Returns
         -------
-        xarray.DataSet or DataArray
-            Data clipped to geometry
+        xarray.DataSet | xarray.DataArray
+            Data clipped to geometry.
         """
         if not hasattr(geom, "crs"):
             raise ValueError("geom should be geopandas GeoDataFrame object.")
@@ -1183,8 +1195,12 @@ class XRasterBase(XGeoBase):
         if geom.crs is not None and self.crs is not None and geom.crs != self.crs:
             bbox = rasterio.warp.transform_bounds(geom.crs, self.crs, *bbox)
         obj_clip = self.clip_bbox(bbox, align=align, buffer=buffer)
+        if min(obj_clip.raster.shape) <= 1:
+            return obj_clip
         if mask:  # set nodata values outside geometry
-            obj_clip = obj_clip.assign_coords(mask=obj_clip.raster.geometry_mask(geom))
+            obj_clip = obj_clip.assign_coords(
+                mask=obj_clip.raster.geometry_mask(geom, all_touched=all_touched)
+            )
             obj_clip = obj_clip.raster.mask(obj_clip.coords["mask"])
         return obj_clip
 
@@ -1375,7 +1391,13 @@ class XRasterBase(XGeoBase):
 
         return da_out
 
-    def geometry_mask(self, gdf, all_touched=False, invert=False, **kwargs):
+    def geometry_mask(
+        self,
+        gdf: gpd.GeoDataFrame,
+        all_touched: bool = False,
+        invert: bool = False,
+        **kwargs,
+    ):
         """Return a grid with True values where shapes overlap pixels.
 
         Arguments
@@ -1388,10 +1410,9 @@ class XRasterBase(XGeoBase):
             Bresenham's line algorithm will be burned in. By default False.
         invert : bool, optional
             If True, the mask will be False where shapes overlap pixels,
-            by default False
+            by default False.
         kwargs : optional
             Additional keyword arguments to pass to `features.rasterize`.
-
 
         Returns
         -------
@@ -1399,7 +1420,7 @@ class XRasterBase(XGeoBase):
             Geometry mask
         """
         gdf1 = gdf.copy()
-        gdf1["mask"] = np.full(gdf.index.size, (not invert), dtype=np.uint8)
+        gdf1.loc[:, "mask"] = np.full(gdf.index.size, (not invert), dtype=np.uint8)
         da_out = self.rasterize(
             gdf1,
             col_name="mask",
