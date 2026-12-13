@@ -372,6 +372,28 @@ def local_max_1d(
     min_sample_size = 0 if bins is None else min_sample_size
     up = False  # sign of difference between subsequent values
     out = np.array([bool(0) for _ in range(arr.size)], np.bool_)
+
+    # Number of finite samples per block. The count is per block, not per peak,
+    # so that a peak is rejected when its own block has too few samples.
+    if bins is not None and min_sample_size > 0:
+        block = np.zeros(arr.size, dtype=np.int64)
+        bcount = np.zeros(arr.size, dtype=np.int64)
+        for i in range(1, arr.size):
+            block[i] = block[i - 1] + (bins[i] != bins[i - 1])
+        for i in range(arr.size):
+            if np.isfinite(arr[i]):
+                bcount[block[i]] += 1
+    else:  # not used, but keeps the types consistent for numba
+        block = np.zeros(1, dtype=np.int64)
+        bcount = np.zeros(1, dtype=np.int64)
+
+    def _valid(imax, bsize):
+        if min_sample_size <= 0:
+            return True
+        if bins is None:
+            return bsize >= min_sample_size
+        return bcount[block[imax]] >= min_sample_size
+
     for i in range(arr.size):
         a1 = arr[i]
         if not np.isfinite(a1):
@@ -382,7 +404,7 @@ def local_max_1d(
             (bins is None and dd == (min_dist + 1))
             or (bins is not None and bins[i - 1] != bins[imax] and dd > min_dist)
         ):
-            if bsize >= min_sample_size:
+            if _valid(imax, bsize):
                 out[imax] = True
             amax = -np.inf
             bsize = 0
@@ -395,7 +417,7 @@ def local_max_1d(
             up = True
         bsize += 1
         a0 = a1
-    if imax > 0 and bsize >= min_sample_size:
+    if imax > 0 and _valid(imax, bsize):
         out[imax] = True
     return out
 
