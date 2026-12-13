@@ -327,11 +327,22 @@ def test_aic_bic_aicc(session_rng: np.random.Generator):
     assert np.isclose(extremes._aic(x, params, distribution="gumb"), aic)
     assert np.isclose(
         extremes._aicc(x, params, distribution="gumb"),
-        aic + ((2 * k) ** 2 + 2 * k) / (n - k - 1),
+        aic + (2 * k * (k + 1)) / (n - k - 1),
     )
     assert np.isclose(
         extremes._bic(x, params, distribution="gumb"), k * np.log(n) - 2 * loglik
     )
+
+    # verify small-sample AICc correction for k=2 (gumb) and k=3 (gev)
+    x_small = x[:20]
+    for dist in ("gumb", "gev"):
+        p_small = extremes.lmoment_fit(x_small, distribution=dist)
+        k_s, n_s = len(p_small), len(x_small)
+        aic_s = extremes._aic(x_small, p_small, distribution=dist)
+        expected_aicc = aic_s + (2 * k_s * (k_s + 1)) / (n_s - k_s - 1)
+        assert np.isclose(
+            extremes._aicc(x_small, p_small, distribution=dist), expected_aicc
+        )
 
 
 def test_get_return_periods():

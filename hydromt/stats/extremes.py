@@ -445,7 +445,7 @@ def _aicc(x, params, distribution: str):
     """
     k = len(params)
     aic = _aic(x, params, distribution)
-    aicc = aic + ((2 * k) ** 2 + 2 * k) / (len(x) - k - 1)
+    aicc = aic + (2 * k * (k + 1)) / (len(x) - k - 1)
     return aicc
 
 
