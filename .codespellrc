@@ -1,0 +1,3 @@
+[codespell]
+skip = *.lock,joss_paper/*,hydromt-core-sbom.json
+ignore-words-list = ETo,fo,implementors,Linke,nd,slippy,wth

@@ -41,7 +41,7 @@ jobs:
           fetch-depth: 0
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          pixi-version: "v0.76.0"
+          pixi-version: v0.84.2
       - name: Create aws profile for minio access
         env:
           ACCESS_KEY: ${{ secrets.MINIO_ACCESS_KEY_READONLY_HYDROMT_DATA }}

@@ -111,7 +111,6 @@ doc = [
 	"sphinxcontrib-mermaid>=2.0",         # mermaid diagram rendering
 	"sphinx-click>=6.0",                  # click integration
 	"sphinx_design>=0.6",                 # doc layout
-	"sbom4python>=0.12",                  # generate software bill of materials
 	"pydata-sphinx-theme>=0.17.0",        # theme
 	"myst-parser>=5.0",                   # markdown support in Sphinx
 ]
@@ -144,91 +143,14 @@ core = "hydromt.data_catalog.predefined_catalog"
 [project.entry-points."hydromt.uri_resolvers"]
 core = "hydromt.data_catalog.uri_resolvers"
 
-[tool.ruff]
-line-length = 88
-target-version = "py311"                        # keep as the lowest for backwards compatible changes.
-exclude = ["docs", "hydromt/model/__init__.py"]
-
-[tool.ruff.lint]
-# enable pydocstyle (E), pyflake (F) and isort (I), pytest-style (PT), bugbear (B)
-select = ["E", "F", "I", "PT", "D", "B", "ICN", "TID"]
-ignore = ["D211", "D213", "D206", "E501", "E741", "D105", "E712", "B904"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D100", "D101", "D102", "D103", "D104"]
-"hydromt/__init__.py" = ["E402", "F401", "F403"]
-"hydromt/models/__init__.py" = ["F401"]
-"hydromt/_compat.py" = ["F401"]
-"tests/conftest.py" = ["E402"]
-"examples/**" = ["B018", "D103"]
-
-[tool.ruff.lint.pydocstyle]
-convention = "numpy"
-
 [tool.flit.sdist]
 include = ["hydromt"]
 exclude = ["docs", "examples", "envs", "tests", "binder", ".github"]
 
-[tool.pytest.ini_options]
-addopts = ["--ff", "-m", "not manual"]
-testpaths = ["tests"]
-markers = [
-	"integration: marks tests as being integration tests",
-	"manual: marks tests as manual, to be run before release",
-]
-
-filterwarnings = [
-	"error",
-	"ignore:numpy.ndarray size changed:RuntimeWarning",
-	# "ignore::rasterio.errors.NotGeoreferencedWarning",                              # upstream issue with rasterio, see https://github.com/rasterio/rasterio/issues/2497
-	"ignore:Detected a customized `__new__` method in subclass:DeprecationWarning", #upstream error in universal_pathlib see https://github.com/fsspec/universal_pathlib?tab=readme-ov-file#migrating-to-v020
-	"ignore::ResourceWarning",                                                      # upstream issue with aoihttp, can remove once aoihttp 4.0 is stable: https://github.com/aio-libs/aiohttp/issues/5426
-	"ignore::pytest.PytestUnraisableExceptionWarning",                              # combine with the above: https://github.com/pytest-dev/pytest/issues/9825
-	'ignore:pathlib\.Path\.__enter__:DeprecationWarning',                           # xugrid in python 3.11
-	#   "ignore:Implicit None on return values is deprecated and will raise KeyErrors:DeprecationWarning"
-	"ignore:__array_wrap__ must accept context and return_scalar arguments \\(positionally\\) in the future:DeprecationWarning",
-	'ignore:Python 3.14 will, by default, filter extracted tar archives:DeprecationWarning',                                     # pooch tarfile in python 3.12
-	"ignore:'mode' parameter is deprecated and will be removed in Pillow 13:DeprecationWarning",                                 # Pillow 13
-
-	# numpy itself silences these
-	# https://github.com/numpy/numpy/blob/46268caa719db95ab2198bcd619f0e3120d7c52e/numpy/__init__.py#L704-L707
-	"ignore:numpy.ndarray size changed:RuntimeWarning",
-
-	# zarr v3 experimental warning
-	"ignore:Consolidated metadata is currently not part in the Zarr format 3 specification:UserWarning",
-	# irrelevant radolan engine warning
-	"ignore:Engine 'radolan' loading failed.*:RuntimeWarning",
-
-	# macos specific, see https://github.com/shapely/shapely/issues/2215
-	"ignore:divide by zero encountered in oriented_envelope:RuntimeWarning:shapely",
-	"ignore:invalid value encountered in oriented_envelope:RuntimeWarning:shapely",
-
-	# NetCDF4 Deprecation warning in its cython code.
-	"ignore:Setting the shape on a NumPy array has been deprecated in NumPy 2.5:DeprecationWarning",
-
-	# pandas warning in its cython code
-	"ignore:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning",
-]
-
-[tool.mypy]
-# TODO: Re-enable the tests
-exclude = ["docs/.*", "tests/.*"]
-plugins = ["pydantic.mypy", "numpy.typing.mypy_plugin"]
-python_version = "3.14"
-ignore_missing_imports = true
-
-warn_unused_configs = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-strict_equality = true
-extra_checks = true
-disallow_subclassing_any = true
-disallow_untyped_decorators = true
-disallow_any_generics = true
-
+## PIXI ##
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "14.0" }]
+platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "15.0" }]
 
 [tool.pixi.feature.py312.dependencies]
 python = "3.12.*"
@@ -249,78 +171,51 @@ pypi-options.no-binary = ["hydromt"]
 # and land on the lowest one that has one available
 pypi-options.no-build = true
 
+[tool.pixi.feature.sbom.dependencies]
+# See installation instructions for why this is here: https://pypi.org/project/sbom4python/
+python-magic = "*"
+libmagic = "*"
+
+[tool.pixi.feature.sbom.pypi-dependencies]
+sbom4python = "*"
+
 [tool.pixi.feature.doc.dependencies]
 pandoc = ">=3.9"
 
+[tool.pixi.feature.sbom.tasks]
+generate-sbom = { cmd = "sbom4python --module hydromt --output-file hydromt-core-sbom.json --sbom spdx --format json" }
+
 [tool.pixi.feature.doc.tasks]
-doctest = { cmd = [
-	"sphinx-build",
-	"-M",
-	"doctest",
-	"docs",
-	"docs/_build",
-	"-W",
-] }
-docs-build = { cmd = [
-	"sphinx-build",
-	"-M",
-	"html",
-	"docs",
-	"docs/_build",
-	"-W",
-], depends-on = [
+doctest = { cmd = "sphinx-build -M doctest docs docs/_build -W" }
+docs-build = { cmd = "sphinx-build -M html docs docs/_build -W", depends-on = [
 	"doctest",
 ] }
-docs-build-notest = { cmd = [
-	"sphinx-build",
-	"-M",
-	"html",
-	"docs",
-	"docs/_build",
-] }
+docs-build-notest = { cmd = "sphinx-build -M html docs docs/_build" }
 docs = { depends-on = ["docs-build"] } # alias
 doc = { depends-on = ["docs-build"] } # alias
-serve = { cmd = ["python", "-m", "http.server", "-d", "docs/_build/html"] }
-generate-sbom = { cmd = [
-	"sbom4python",
-	"--module",
-	"hydromt",
-	"--output-file",
-	"hydromt-core-sbom.json",
-	"--sbom",
-	"spdx",
-	"--format",
-	"json",
-] }
+serve = { cmd = "python -m http.server -d docs/_build/html" }
 
 [tool.pixi.feature.test.tasks]
-test = { cmd = ["pytest"] }
-test-lf = { cmd = ["pytest", "--lf", "--tb=short"] }
-test-err-warn = { cmd = ["pytest", "--tb=short", "-W", "error"] }
-test-cov = { cmd = [
-	"pytest",
-	"--verbose",
-	"--cov=hydromt",
-	"--cov-report=xml",
-	"--cov-branch",
-] }
+test = { cmd = "pytest" }
+test-lf = { cmd = "pytest --lf --tb=short" }
+test-err-warn = { cmd = "pytest --tb=short -W error" }
+test-cov = { cmd = "pytest --verbose --cov=hydromt --cov-report=xml --cov-branch" }
 
 [tool.pixi.feature.dev.tasks]
 install = { depends-on = ["install-pre-commit"] }
 install-pre-commit = "pre-commit install"
-lint = { cmd = ["pre-commit", "run", "--all"] }
+lint = { cmd = "pre-commit run --all" }
 mypy = "mypy ."
-
 pypi = { depends-on = [
 	"pypi-git-clean",
 	"pypi-git-restore",
 	"pypi-flit-build",
 	"pypi-twine",
 ] }
-pypi-git-clean = { cmd = ["git", "clean", "-xdf"] }
-pypi-git-resore = { cmd = ["git", "restore", "-SW", "."] }
-pypi-flit-build = { cmd = ["flit", "build"] }
-pypi-twine = { cmd = ["python", "-m", "twine", "check", "dist/*"] }
+pypi-git-clean = { cmd = "git clean -xdf" }
+pypi-git-resore = { cmd = "git restore -SW ." }
+pypi-flit-build = { cmd = "flit build" }
+pypi-twine = { cmd = "python -m twine check dist/*" }
 update-data-catalog-registry = "python data/catalogs/update_versions.py"
 
 # clean
@@ -330,100 +225,42 @@ clean = { depends-on = [
 	"clean-docs-build",
 	"clean-docs-examples",
 ] }
-clean-dist = { cmd = ["rm", "-rf", "dist"] }
-clean-docs-generated = { cmd = ["rm", "-rf", "docs/_generated"] }
-clean-docs-build = { cmd = ["rm", "-rf", "docs/_build"] }
-clean-docs-examples = { cmd = ["rm", "-rf", "docs/examples"] }
+clean-dist = { cmd = "rm -rf dist" }
+clean-docs-generated = { cmd = "rm -rf docs/_generated" }
+clean-docs-build = { cmd = "rm -rf docs/_build" }
+clean-docs-examples = { cmd = "rm -rf docs/examples" }
 
-[tool.pixi.environments]
-default = { features = [
-	"py314",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-], solve-group = "py314" }
+[tool.pixi.environments.default]
+features = ["py314", "io", "extra", "dev", "test", "doc", "examples", "sbom"]
+solve-group = "py314"
+[tool.pixi.environments.binder] # .binder/DockerFile
+features = ["py313", "io", "extra", "examples"]
+solve-group = "py313"
 
-binder = { features = [
-	"py313",
-	"io",
-	"extra",
-	"examples",
-], solve-group = "py313" } # cannot do 3.14 yet, cartopy does not provide wheels for 3.14 yet.
+# Testing envs
+[tool.pixi.environments.full-py314]
+features = ["py314", "io", "extra", "dev", "test", "doc", "examples"]
+solve-group = "py314"
+[tool.pixi.environments.full-py313]
+features = ["py313", "io", "extra", "dev", "test", "doc", "examples"]
+solve-group = "py313"
+[tool.pixi.environments.full-py312]
+features = ["py312", "io", "extra", "dev", "test", "doc", "examples"]
+solve-group = "py312"
 
-full-py314 = { features = [
-	"py314",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-], solve-group = "py314" }
-low-py314 = { features = [
-	"lowest-deps",
-	"py314",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-] }
-min-py314 = { features = ["py314", "test"], solve-group = "py314" }
-full-py313 = { features = [
-	"py313",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-], solve-group = "py313" }
-low-py313 = { features = [
-	"lowest-deps",
-	"py313",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-] }
-min-py313 = { features = ["py313", "test"], solve-group = "py313" }
+[tool.pixi.environments.min-py314]
+features = ["py314", "test"]
+solve-group = "py314"
+[tool.pixi.environments.min-py313]
+features = ["py313", "test"]
+solve-group = "py313"
+[tool.pixi.environments.min-py312]
+features = ["py312", "test"]
+solve-group = "py312"
 
-full-py312 = { features = [
-	"py312",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-], solve-group = "py312" }
-low-py312 = { features = [
-	"lowest-deps",
-	"py312",
-	"io",
-	"extra",
-	"dev",
-	"test",
-	"doc",
-	"examples",
-] }
-min-py312 = { features = ["py312", "test"], solve-group = "py312" }
-
-
-[tool.codespell]
-skip = "*.lock,joss_paper/*,hydromt-core-sbom.json"
-ignore-words-list = [
-	"ETo",
-	"fo",
-	"implementors",
-	"Linke",
-	"nd",
-	"slippy",
-	"wth",
-]
+[tool.pixi.environments.low-py314]
+features = ["lowest-deps", "py314", "io", "extra", "dev", "test"]
+[tool.pixi.environments.low-py313]
+features = ["lowest-deps", "py313", "io", "extra", "dev", "test"]
+[tool.pixi.environments.low-py312]
+features = ["lowest-deps", "py312", "io", "extra", "dev", "test"]

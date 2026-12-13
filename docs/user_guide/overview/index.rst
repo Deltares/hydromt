@@ -12,8 +12,10 @@ Overview
         :link-type: ref
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        Introduction and common usage
+
+        .. card-footer::
+
+            Introduction and common usage
 
     .. grid-item-card::
         :text-align: center
@@ -21,8 +23,10 @@ Overview
         :link-type: ref
 
         :octicon:`terminal;5em;sd-text-icon blue-icon`
-        +++
-        Command Line Interface
+
+        .. card-footer::
+
+            Command Line Interface
 
     .. grid-item-card::
         :text-align: center
@@ -30,8 +34,10 @@ Overview
         :link-type: ref
 
         :octicon:`file;5em;sd-text-icon blue-icon`
-        +++
-        Python Interface
+
+        .. card-footer::
+
+            Python Interface
 
 
 .. toctree::

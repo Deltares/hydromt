@@ -16,8 +16,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`book;5em;sd-text-icon blue-icon`
-        +++
-        Implementing your own HydroMT Model class
+
+        .. card-footer::
+
+            Implementing your own HydroMT Model class
 
     .. grid-item-card::
         :text-align: center
@@ -25,8 +27,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`pencil;5em;sd-text-icon blue-icon`
-        +++
-        Creating your own Model Components
+
+        .. card-footer::
+
+            Creating your own Model Components
 
     .. grid-item-card::
         :text-align: center
@@ -34,8 +38,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`database;5em;sd-text-icon blue-icon`
-        +++
-        Pre-defined Data Catalog for your plugin
+
+        .. card-footer::
+
+            Pre-defined Data Catalog for your plugin
 
     .. grid-item-card::
         :text-align: center
@@ -43,8 +49,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`server;5em;sd-text-icon blue-icon`
-        +++
-        Custom Data Source
+
+        .. card-footer::
+
+            Custom Data Source
 
     .. grid-item-card::
         :text-align: center
@@ -52,8 +60,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`server;5em;sd-text-icon blue-icon`
-        +++
-        Custom Data Driver
+
+        .. card-footer::
+
+            Custom Data Driver
 
     .. grid-item-card::
         :text-align: center
@@ -61,8 +71,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`server;5em;sd-text-icon blue-icon`
-        +++
-        Custom Resolver
+
+        .. card-footer::
+
+            Custom Resolver
 
     .. grid-item-card::
         :text-align: center
@@ -70,8 +82,10 @@ Each page describes one aspect of customization, from implementing a new model c
         :link-type: ref
 
         :octicon:`server;5em;sd-text-icon blue-icon`
-        +++
-        Custom Data Adapter
+
+        .. card-footer::
+
+            Custom Data Adapter
 
 .. toctree::
     :hidden:

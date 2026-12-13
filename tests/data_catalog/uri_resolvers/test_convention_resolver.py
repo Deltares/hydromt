@@ -18,8 +18,8 @@ from hydromt.typing.type_def import TimeRange
 
 
 class TestConventionResolver:
-    @staticmethod
     @pytest.fixture(scope="class")
+    @staticmethod
     def test_filesystem() -> FSSpecFileSystem:
         template = "/{{unknown_key}}_{variable}_{year}_{month:02d}.nc"
         variables = ["precip", "temp"]

@@ -14,8 +14,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`log;5em;sd-text-icon blue-icon`
-        +++
-        Model
+
+        .. card-footer::
+
+            Model
 
     .. grid-item-card::
         :text-align: center
@@ -23,8 +25,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`versions;5em;sd-text-icon blue-icon`
-        +++
-        ModelComponent
+
+        .. card-footer::
+
+            ModelComponent
 
     .. grid-item-card::
         :text-align: center
@@ -32,8 +36,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`database;5em;sd-text-icon blue-icon`
-        +++
-        DataCatalog
+
+        .. card-footer::
+
+            DataCatalog
 
     .. grid-item-card::
         :text-align: center
@@ -41,8 +47,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`file-directory;5em;sd-text-icon blue-icon`
-        +++
-        DataSource
+
+        .. card-footer::
+
+            DataSource
 
     .. grid-item-card::
         :text-align: center
@@ -50,8 +58,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`location;5em;sd-text-icon blue-icon`
-        +++
-        URIResolver
+
+        .. card-footer::
+
+            URIResolver
 
     .. grid-item-card::
         :text-align: center
@@ -59,8 +69,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`server;5em;sd-text-icon blue-icon`
-        +++
-        Driver
+
+        .. card-footer::
+
+            Driver
 
     .. grid-item-card::
         :text-align: center
@@ -68,8 +80,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`gear;5em;sd-text-icon blue-icon`
-        +++
-        DataAdapter
+
+        .. card-footer::
+
+            DataAdapter
 
     .. grid-item-card::
         :text-align: center
@@ -77,8 +91,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: ref
 
         :octicon:`rocket;5em;sd-text-icon blue-icon`
-        +++
-        Extensibility
+
+        .. card-footer::
+
+            Extensibility
 
     .. grid-item-card::
         :text-align: center
@@ -86,8 +102,10 @@ Explore HydroMT's core architecture components and their relationships. Click on
         :link-type: doc
 
         :octicon:`file-code;5em;sd-text-icon blue-icon`
-        +++
-        Conventions
+
+        .. card-footer::
+
+            Conventions
 
 .. toctree::
     :hidden:

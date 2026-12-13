@@ -1,0 +1,19 @@
+line-length = 88
+target-version = "py312"                        # keep as the lowest for backwards compatible changes.
+exclude = ["docs", "hydromt/model/__init__.py"]
+
+[lint]
+# enable pydocstyle (E), pyflake (F) and isort (I), pytest-style (PT), bugbear (B)
+select = ["E", "F", "I", "PT", "D", "B", "ICN", "TID"]
+ignore = ["D211", "D213", "D206", "E501", "E741", "D105", "E712", "B904"]
+
+[lint.per-file-ignores]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104"]
+"hydromt/__init__.py" = ["E402", "F401", "F403"]
+"hydromt/models/__init__.py" = ["F401"]
+"hydromt/_compat.py" = ["F401"]
+"tests/conftest.py" = ["E402"]
+"examples/**" = ["B018", "D103"]
+
+[lint.pydocstyle]
+convention = "numpy"
