@@ -86,6 +86,23 @@ def test_peaks(ts_extremes):
         extremes.get_peaks(ts_extremes, ev_type="unknown")
 
 
+def test_peaks_min_sample_size_is_per_block():
+    """min_sample_size counts the finite samples of the block the peak is in."""
+    values = np.full(24, np.nan)
+    values[:10] = np.arange(10.0)  # rising, no local maximum in 2000
+    values[10] = 10.0
+    values[11] = 11.0
+    values[12:15] = [1.0, 7.0, 2.0]  # single peak in 2001, only four finite samples
+    time = pd.date_range("2000-01-01", periods=24, freq="35D")
+    da = xr.DataArray(values, dims="time", coords={"time": time})
+
+    assert da.sel(time="2001").pipe(np.isfinite).sum().item() == 4
+
+    peaks = extremes.get_peaks(da, ev_type="BM", period="year", min_sample_size=5)
+
+    assert not np.isfinite(peaks.values).any()
+
+
 def test_fit_extremes(ts_extremes):
     from scipy.stats import genextreme, genpareto
 

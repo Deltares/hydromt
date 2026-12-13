@@ -25,6 +25,7 @@ Changed
 
 Fixed
 -----
+- ``stats.extremes.get_peaks`` with ``min_sample_size`` no longer keeps a peak whose own block has fewer finite samples than requested: the sample count was carried across block boundaries whenever a block had no peak of its own.
 - Named ``index_col`` values are now preserved when selecting variables from CSV and Excel files with the pandas driver, allowing date parsing and time slicing to work (`PR #1548 <https://github.com/Deltares/hydromt/pull/1548>`_).
 - ``GeoDataFrameSource.read_data`` now passes ``self.metadata.crs`` to ``_parse_geom_bbox_buffer``, and ``get_basin_geometry`` now preserves/reprojects the geometry and ``xy`` mask CRS to match ``ds.raster.crs`` so basin GeoJSON files in non-EPSG:4326 projections work properly. (#1563)
 - Fractions not more than 1 in ``raster.rasterize_geometry`` output.
