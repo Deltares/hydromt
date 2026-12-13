@@ -25,6 +25,7 @@ Changed
 
 Fixed
 -----
+- Exporting raster layers with a wildcard filename now preserves their catalog variable names when the exported catalog is reopened. (#1503)
 - Named ``index_col`` values are now preserved when selecting variables from CSV and Excel files with the pandas driver, allowing date parsing and time slicing to work (`PR #1548 <https://github.com/Deltares/hydromt/pull/1548>`_).
 - ``GeoDataFrameSource.read_data`` now passes ``self.metadata.crs`` to ``_parse_geom_bbox_buffer``, and ``get_basin_geometry`` now preserves/reprojects the geometry and ``xy`` mask CRS to match ``ds.raster.crs`` so basin GeoJSON files in non-EPSG:4326 projections work properly. (#1563)
 - Fractions not more than 1 in ``raster.rasterize_geometry`` output.

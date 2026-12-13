@@ -820,6 +820,41 @@ def test_export_unit_conversion_not_applied_twice(tmp_path: Path):
     xr.testing.assert_allclose(reread_false, original / 0.1, atol=1e-5)
 
 
+@pytest.mark.parametrize(
+    ("source", "names"), [("soils", ["density", "ph"]), ("soils[density]", ["density"])]
+)
+def test_export_renamed_raster_variables(
+    tmp_path: Path, rioda: xr.DataArray, source: str, names: list[str]
+):
+    folder = tmp_path / "soils"
+    folder.mkdir()
+    for i, name in enumerate(["BD", "PH"], start=1):
+        rioda.values[:] = i
+        rioda.raster.to_raster(folder / f"{name}_250m.tif")
+    catalog = DataCatalog().from_dict(
+        {
+            "soils": {
+                "uri": "soils/*_250m.tif",
+                "data_type": "RasterDataset",
+                "driver": "rasterio",
+                "data_adapter": {"rename": {"BD_250m": "density", "PH_250m": "ph"}},
+            }
+        },
+        root=tmp_path,
+    )
+    export_dir = tmp_path / "export"
+    catalog.export_data(new_root=str(export_dir), source_names=[source])
+    exported = DataCatalog(str(export_dir / "data_catalog.yml"))
+
+    assert set(exported.get_rasterdataset("soils", single_var_as_array=False)) == set(
+        names
+    )
+    for name in names:
+        expected = catalog.get_rasterdataset("soils", variables=[name])
+        actual = exported.get_rasterdataset("soils", variables=[name])
+        xr.testing.assert_equal(actual, expected)
+
+
 def test_export_dataset_rasterio(tmp_path: Path):
     dc = DataCatalog(data_libs=["artifact_data=v1.0.0"])
     new_root = tmp_path / "exported_vrt"
