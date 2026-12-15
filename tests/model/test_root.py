@@ -199,3 +199,50 @@ def test_model_root_set_errors(tmp_path: Path):
         match=f"{p.as_posix()} does not exist",
     ):
         _ = root.set(path=p, mode="r")
+
+
+def test_model_root__assert_write_existing_non_empty(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    existing_dir = tmp_path / "existing"
+    existing_dir.mkdir()
+    (existing_dir / "config.yaml").write_text("key: value\n", encoding="utf-8")
+
+    # Non-empty root in write-only mode must reject writes
+    root = ModelRoot(path=existing_dir, mode="w")
+    with pytest.raises(IOError, match="already exists and is not empty"):
+        root._assert_write_mode()
+    with pytest.raises(IOError, match="already exists and is not empty"):
+        ModelRoot._assert_path_writable(existing_dir, override=False)
+    ModelRoot._assert_path_writable(existing_dir, override=True)
+
+    # Override modes (w+ and r+) allow writing into an existing non-empty root
+    root.mode = "w+"
+    root._assert_write_mode()
+    root.mode = "r+"
+    root._assert_write_mode()
+
+    # Switching from read mode (including after files appear or on a file root) to 'w' rejects writes
+    empty_then_filled = tmp_path / "empty_then_filled"
+    empty_then_filled.mkdir()
+    root_from_read = ModelRoot(path=empty_then_filled, mode="r")
+    (empty_then_filled / "data.txt").write_text("x", encoding="utf-8")
+    root_from_read.mode = "w"
+    with pytest.raises(IOError, match="already exists and is not empty"):
+        root_from_read._assert_write_mode()
+
+    existing_file = tmp_path / "model.toml"
+    existing_file.write_text("k = 1\n", encoding="utf-8")
+    root_file = ModelRoot(path=existing_file, mode="r")
+    root_file.mode = "w"
+    with pytest.raises(IOError, match="already exists and is not empty"):
+        root_file._assert_write_mode()
+
+    # Relative path pointing to a non-empty directory is also rejected in write-only mode
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(IOError, match="already exists and is not empty"):
+        ModelRoot(path=Path("existing"), mode="w")._assert_write_mode()
+
+    # Moving to a fresh directory clears the pre-existing-files flag
+    root.set(path=tmp_path / "fresh", mode="w")
+    root._assert_write_mode()

@@ -18,7 +18,8 @@ class ModelRoot:
     path : Path
         The path to the root of the model.
     mode : ModelMode | str, optional
-        The mode of the model (e.g. 'r' for reading, 'w' for writing etc.),
+        The mode of the model ('r' for reading, 'r+' for append/overwrite,
+        'w' for writing to a new or empty root, 'w+' for forced overwrite),
         by default "w".
     """
 
@@ -29,6 +30,7 @@ class ModelRoot:
     ):
         self._mode: ModelMode | None = None
         self._path: Path | None = None
+        self._has_existing_files: bool = False
 
         # Set the Root
         self.set(path=path, mode=mode)
@@ -40,9 +42,26 @@ class ModelRoot:
         return f"ModelRoot(path={self.path}, mode={self._mode})"
 
     ## Private methods
+    @staticmethod
+    def _path_has_content(path: Path) -> bool:
+        return path.is_file() or (path.is_dir() and any(path.iterdir()))
+
+    @classmethod
+    def _assert_path_writable(cls, path: Path, *, override: bool) -> None:
+        if not override and cls._path_has_content(path):
+            raise IOError(
+                f"Model root {path.as_posix()} already exists and is not empty. "
+                "Use mode='w+' to force overwrite existing files."
+            )
+
     def _assert_write_mode(self) -> None:
         if not self.mode.is_writing_mode():
             raise IOError("Model opened in read-only mode")
+        if self._has_existing_files and not self.is_override_mode():
+            raise IOError(
+                f"Model root {self.path.as_posix()} already exists and is not empty. "
+                "Use mode='w+' to force overwrite existing files."
+            )
 
     def _assert_read_mode(self) -> None:
         if not self.mode.is_reading_mode():
@@ -66,7 +85,15 @@ class ModelRoot:
     @mode.setter
     def mode(self, mode: ModelMode | str) -> ModelMode:
         """Set the mode of the model."""
-        self._mode: ModelMode = ModelMode.from_str_or_mode(mode)
+        new_mode: ModelMode = ModelMode.from_str_or_mode(mode)
+        if (
+            self._path is not None
+            and self._mode != new_mode
+            and new_mode.is_writing_mode()
+            and not new_mode.is_override_mode()
+        ):
+            self._has_existing_files = self._path_has_content(self._path)
+        self._mode = new_mode
         return self._mode
 
     @property
@@ -80,10 +107,12 @@ class ModelRoot:
         path = Path(path).resolve()
         if self.is_reading_mode() and not path.exists():
             raise IOError(f"{path.as_posix()} does not exist")
+        has_existing_files = self._path_has_content(path)
         if self.is_writing_mode():
             path.mkdir(parents=True, exist_ok=True)
         self._cleanup()
         self._path = path
+        self._has_existing_files = has_existing_files
 
     ## Checks
     def is_reading_mode(self) -> bool:
