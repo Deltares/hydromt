@@ -72,8 +72,9 @@ class Model(object, metaclass=ABCMeta):
                     }
                 }
 
-        mode : {'r','r+','w'}, optional
-            read/append/write mode, by default "w"
+        mode : {'r', 'r+', 'w', 'w+'}, optional
+            read/append/write/overwrite mode, by default "w". Writing into an
+            existing non-empty model root requires ``mode="w+"`` or ``mode="r+"``.
         data_libs : List[str], optional
             List of data catalog configuration files, by default None
         region_component : str, optional
@@ -298,6 +299,7 @@ class Model(object, metaclass=ABCMeta):
                 ]
 
         """
+        self.root._assert_write_mode()
         with log.to_file(Path(self.root.path) / "hydromt.log"):
             log.log_version()
             steps = steps or []
@@ -378,6 +380,18 @@ class Model(object, metaclass=ABCMeta):
             try to write to a file that's already opened. The output will be written
             to a temporary file in case the original file cannot be written to.
         """
+        # Fail fast before touching log files, reading, or executing steps
+        model_out_path: Path | None = None
+        if self.root.is_writing_mode():
+            self.root._assert_write_mode()
+        else:
+            if model_out is None:
+                raise ValueError(
+                    '"model_out" directory required when updating in "read-only" mode.'
+                )
+            model_out_path = Path(model_out).resolve()
+            ModelRoot._assert_path_writable(model_out_path, override=forceful_overwrite)
+
         # read current model & optionally clear log file
         with log.to_file(
             self.root.path / "hydromt.log", append=self.root.is_reading_mode()
@@ -386,21 +400,15 @@ class Model(object, metaclass=ABCMeta):
             steps = steps or []
             _validate_steps(self, steps)
             if not self.root.is_writing_mode():
-                if model_out is None:
-                    raise ValueError(
-                        '"model_out" directory required when updating in "read-only" mode.'
-                    )
-                # Copy log file
-                model_out = Path(model_out)
-                if model_out != self.root.path:
-                    model_out.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(
-                        self.root.path / "hydromt.log", model_out / "hydromt.log"
-                    )
-
+                assert model_out_path is not None
                 self.read()
+                old_root = self.root.path
                 mode = "w+" if forceful_overwrite else "w"
-                self.root.set(model_out, mode=mode)
+                self.root.set(model_out_path, mode=mode)
+                if model_out_path != old_root:
+                    shutil.copyfile(
+                        old_root / "hydromt.log", model_out_path / "hydromt.log"
+                    )
 
         # No need to clear the log file here since we did that already if needed above
         with log.to_file(self.root.path / "hydromt.log", append=True):
@@ -456,6 +464,7 @@ class Model(object, metaclass=ABCMeta):
                 the components that should be written to disk. If None is provided
                 all components will be written.
         """
+        self.root._assert_write_mode()
         components = components or list(self.components.keys())
         for c in [self.components[name] for name in components]:
             c.write()

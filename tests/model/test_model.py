@@ -24,6 +24,7 @@ from hydromt.model.components.base import ModelComponent
 from hydromt.model.components.config import ConfigComponent
 from hydromt.model.components.geoms import GeomsComponent
 from hydromt.model.components.grid import GridComponent
+from hydromt.model.components.mesh import MeshComponent
 from hydromt.model.components.spatial import SpatialModelComponent
 from hydromt.model.components.spatialdatasets import SpatialDatasetsComponent
 from hydromt.model.components.tables import TablesComponent
@@ -1319,3 +1320,130 @@ def test_update_in_read_mode_with_out_folder_sets_to_write_mode(
     assert not m.root.is_override_mode()
     region.read.assert_called_once()
     region.write.assert_called_once()
+
+
+def test_write_mode_prevents_overwriting_existing_model(tmp_path: Path):
+    class CustomPluginComponent(ModelComponent):
+        def __init__(self, model: Model, content: str):
+            super().__init__(model)
+            self._content = content
+
+        def read(self) -> None:
+            pass
+
+        def write(self) -> None:
+            self.root._assert_write_mode()
+            (self.root.path / "custom.mdu").write_text(self._content, encoding="utf-8")
+
+    root = tmp_path / "existing_model"
+    mesh_ds = create_mesh2d_from_region(
+        region={"bbox": [0.0, 0.0, 1.0, 1.0]}, res=0.5, crs=4326
+    )
+
+    def make_model(val: str, num: int, src_idx: int) -> tuple[Model, str]:
+        m = Model(root=root, data_libs=["artifact_data"], mode="w")
+        for name, comp in (
+            ("config", ConfigComponent(m)),
+            ("geoms", GeomsComponent(m)),
+            ("tables", TablesComponent(m)),
+            ("mesh", MeshComponent(m)),
+            ("custom", CustomPluginComponent(m, val)),
+        ):
+            m.add_component(name, comp)
+        m.config.set("section.key", val)
+        gdf = gpd.GeoDataFrame(
+            {"id": [num]}, geometry=[box(num, num, num + 1, num + 1)], crs=4326
+        )
+        m.geoms.set(gdf, name="g1")
+        m.tables.set(pd.DataFrame({"a": [num]}), name="t1")
+        m.mesh.set(mesh_ds, grid_name="mesh2d")
+        src = list(m.data_catalog.sources.keys())[src_idx]
+        m.data_catalog.get_source(src)._mark_as_used()
+        return m, src
+
+    m1, _ = make_model("initial", 1, 0)
+    m1.write()
+    m1.write_data_catalog()
+    watched = [
+        root / f
+        for f in (
+            "config.yaml",
+            "geoms/g1.geojson",
+            "tables/t1.csv",
+            "custom.mdu",
+            "hydromt_data.yml",
+        )
+    ]
+    originals = {p: p.read_text(encoding="utf-8") for p in watched}
+
+    m2, second_source = make_model("updated", 9, 1)
+    for fn in (
+        m2.write,
+        lambda: m2.build(steps=[]),
+        m2.config.write,
+        m2.geoms.write,
+        m2.tables.write,
+        m2.mesh.write,
+        m2.custom.write,
+        m2.write_data_catalog,
+    ):
+        with pytest.raises(IOError, match="already exists and is not empty"):
+            fn()
+    assert not (root / "hydromt.log").exists()
+    assert {p: p.read_text(encoding="utf-8") for p in watched} == originals
+
+    m2.root.mode = "w+"
+    m2.write()
+    m2.write_data_catalog()
+    assert "updated" in (root / "config.yaml").read_text(encoding="utf-8")
+    assert "9" in (root / "tables/t1.csv").read_text(encoding="utf-8")
+    assert (root / "custom.mdu").read_text(encoding="utf-8") == "updated"
+    assert list(DataCatalog(root / "hydromt_data.yml").sources) == [second_source]
+
+
+def test_update_prevents_overwriting_existing_model_out_without_fo(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    def init_cfg_model(path: Path, val: str, log_text: str) -> None:
+        m = Model(root=path, mode="w")
+        m.add_component("config", ConfigComponent(m))
+        m.config.set("section.key", val)
+        m.write()
+        (path / "hydromt.log").write_text(log_text, encoding="utf-8")
+
+    root_in, root_out = tmp_path / "model_in", tmp_path / "model_out"
+    init_cfg_model(root_in, "from_in", "in-log\n")
+    init_cfg_model(root_out, "existing_out", "existing-log\n")
+    out_log, out_cfg = root_out / "hydromt.log", root_out / "config.yaml"
+    step = [{"config.update": {"data": {"ran": True}}}]
+
+    m_upd = Model(root=root_in, mode="r")
+    m_upd.add_component("config", ConfigComponent(m_upd))
+    for write_flag in (True, False):
+        with pytest.raises(IOError, match="already exists and is not empty"):
+            m_upd.update(model_out=root_out, steps=step, write=write_flag)
+        assert m_upd.root.path == root_in
+        assert m_upd.root.is_reading_mode()
+        assert not m_upd.root.is_writing_mode()
+        assert m_upd.config._data is None
+        assert out_log.read_text(encoding="utf-8") == "existing-log\n"
+        assert "existing_out" in out_cfg.read_text(encoding="utf-8")
+
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(IOError, match="already exists and is not empty"):
+        m_upd.update(model_out="model_in", forceful_overwrite=False)
+
+    m_write = Model(root=root_out, mode="w")
+    m_write.add_component("config", ConfigComponent(m_write))
+    for write_flag in (True, False):
+        with pytest.raises(IOError, match="already exists and is not empty"):
+            m_write.update(steps=step, write=write_flag)
+        assert out_log.read_text(encoding="utf-8") == "existing-log\n"
+        assert m_write.config._data is None
+
+    m_upd2 = Model(root=root_in, mode="r")
+    m_upd2.add_component("config", ConfigComponent(m_upd2))
+    m_upd2.update(model_out=root_out, steps=step, forceful_overwrite=True)
+    updated_cfg = out_cfg.read_text(encoding="utf-8")
+    assert "from_in" in updated_cfg
+    assert "ran: true" in updated_cfg
