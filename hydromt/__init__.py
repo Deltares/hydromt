@@ -1,7 +1,7 @@
 """HydroMT: Automated and reproducible model building and analysis."""
 
 # version number without 'v' at start
-__version__ = "1.5.0rc1"
+__version__ = "1.5.0rc2"
 
 import warnings
 
