@@ -49,7 +49,7 @@ dependencies = [
 	"zarr>=3.1,<4",            # zarr
 ]
 
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.11,<3.16"
 readme = "README.rst"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -62,6 +62,7 @@ classifiers = [
 	"Programming Language :: Python :: 3.12",
 	"Programming Language :: Python :: 3.13",
 	"Programming Language :: Python :: 3.14",
+	"Programming Language :: Python :: 3.15",
 ]
 dynamic = ['version', 'description']
 
@@ -228,7 +229,7 @@ disallow_any_generics = true
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "14.0" }]
+platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "15.0" }]
 
 [tool.pixi.feature.py312.dependencies]
 python = "3.12.*"
@@ -238,6 +239,9 @@ python = "3.13.*"
 
 [tool.pixi.feature.py314.dependencies]
 python = "3.14.*"
+
+[tool.pixi.feature.py315.dependencies]
+python = "3.15.*"
 
 [tool.pixi.pypi-dependencies]
 hydromt = { path = ".", editable = true }
@@ -337,14 +341,14 @@ clean-docs-examples = { cmd = ["rm", "-rf", "docs/examples"] }
 
 [tool.pixi.environments]
 default = { features = [
-	"py314",
+	"py315",
 	"io",
 	"extra",
 	"dev",
 	"test",
 	"doc",
 	"examples",
-], solve-group = "py314" }
+], solve-group = "py315" }
 
 binder = { features = [
 	"py313",
@@ -353,6 +357,27 @@ binder = { features = [
 	"examples",
 ], solve-group = "py313" } # cannot do 3.14 yet, cartopy does not provide wheels for 3.14 yet.
 
+# the commented section fails because h5py is not available for Python 3.15 yet
+#full-py315 = { features = [
+#	"py315",
+#	"io",
+#	"extra",
+#	"dev",
+#	"test",
+#	"doc",
+#	"examples",
+#], solve-group = "py315" }
+#low-py315 = { features = [
+#	"lowest-deps",
+#	"py315",
+#	"io",
+#	"extra",
+#	"dev",
+#	"test",
+#	"doc",
+#	"examples",
+#] }
+min-py315 = { features = ["py315", "test"], solve-group = "py315" }
 full-py314 = { features = [
 	"py314",
 	"io",
