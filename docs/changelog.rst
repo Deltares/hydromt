@@ -38,6 +38,7 @@ Fixed
 - A per-variable ``nodata`` mapping in a RasterDataset catalog entry is now applied to each variable, instead of being skipped as a non-numeric nodata value.
 - The workaround for the recursive ``sys.excepthook`` bug now only applies to rasterio 1.5.0, which is the only affected version.
 - Upgrading a v0 data catalog renames the ``fn_data`` option of GeoDataset vector sources to ``data_path``, so the upgraded source still reads its time series file (#1558).
+- ``meteo.pm_fao56`` now computes the saturation vapor pressure as the mean of the values at ``temp_max`` and ``temp_min`` (FAO-56 equation 12) instead of the value at the mean temperature, which underestimated the Penman-Monteith reference evapotranspiration. (#1591)
 
 
 v1.4.1 (2026-08-06)
