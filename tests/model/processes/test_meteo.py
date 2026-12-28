@@ -207,4 +207,32 @@ def test_pm_fao56(era5_data, era5_dem):
         era5_dem,
     )
     assert isinstance(pet, xr.DataArray)
-    np.testing.assert_almost_equal(pet.mean(), 0.4720, decimal=4)
+    np.testing.assert_almost_equal(pet.mean(), 0.5016, decimal=4)
+
+
+@pytest.mark.skipif(not HAS_PYET, reason="pyet is not installed")
+@pytest.mark.parametrize(("var", "humidity"), [("temp_dew", 12.07), ("rh", 70.55)])
+def test_pm_fao56_example_18(var, humidity):
+    # Allen et al. (1998), example 18: Uccle, 6 July, ETo = 3.88 mm/day.
+    # The humidity values correspond to the actual vapor pressure of 1.409 kPa.
+    coords = {
+        "time": pd.date_range("2015-07-06", periods=1),
+        "y": [50.9, 50.8],
+        "x": [4.3, 4.4],
+    }
+
+    def _full(value):
+        return xr.DataArray(np.full((1, 2, 2), value), coords=coords, dims=list(coords))
+
+    pet = pm_fao56(
+        temp=_full(16.9),
+        temp_max=_full(21.5),
+        temp_min=_full(12.3),
+        press=_full(1001.0),
+        kin=_full(22.07e6 / 86400),
+        wind=_full(2.078),
+        temp_dew=_full(humidity),
+        dem=_full(100.0).isel(time=0, drop=True),
+        var=var,
+    )
+    np.testing.assert_allclose(pet.sel(y=50.8), 3.88, atol=0.01)

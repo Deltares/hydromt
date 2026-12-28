@@ -698,7 +698,8 @@ def pm_fao56(
     lat = kin[kin.raster.y_dim] * (np.pi / 180)  # latitude in radians
 
     # Vapor pressure
-    svp = pyet.calc_e0(tmean=temp)
+    # mean of the saturation vapor pressure at temp_max and temp_min (FAO-56 eq. 12)
+    svp = pyet.calc_es(tmax=temp_max, tmin=temp_min)
 
     if var == "temp_dew":
         avp = pyet.calc_e0(tmean=temp_dew)
