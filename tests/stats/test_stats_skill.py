@@ -2,6 +2,8 @@
 """Tests for the vector submodule."""
 
 import numpy as np
+import pytest
+import xarray as xr
 
 from hydromt.stats import skills
 
@@ -46,3 +48,68 @@ def test_skills(obsda):
     assert np.isclose(skills.mse(simda, obsda).values, 25.0)
     assert np.isclose(skills.rmse(simda, obsda).values, 5.0)
     assert np.isclose(skills.rsr(simda, obsda).values, rsr)
+
+
+@pytest.mark.parametrize(
+    "score",
+    [
+        skills.bias,
+        skills.percentual_bias,
+        skills.volumetric_error,
+        skills.mse,
+        skills.rmse,
+        skills.rsr,
+        skills.nashsutcliffe,
+        skills.lognashsutcliffe,
+        skills.pearson_correlation,
+        skills.spearman_rank_correlation,
+        skills.rsquared,
+    ],
+)
+def test_skills_use_paired_values(score):
+    sim = xr.DataArray([2.0, 4.0, 3.0, np.nan, 8.0], dims="time")
+    obs = xr.DataArray([1.0, np.nan, 5.0, 100.0, 6.0], dims="time")
+    paired = [0, 2, 4]
+    xr.testing.assert_allclose(score(sim, obs), score(sim[paired], obs[paired]))
+
+    missing = xr.full_like(sim, np.nan)
+    assert score(missing, obs).isnull().item()
+    assert score(sim, obs.where(sim.isnull())).isnull().item()
+
+
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+def test_constant_observations_have_undefined_skill(dtype):
+    obs = xr.DataArray(np.full(3, 0.1, dtype=dtype), dims="time")
+    for score in (skills.pearson_correlation, skills.nashsutcliffe, skills.rsr):
+        assert score(obs, obs).isnull().item()
+
+
+@pytest.mark.parametrize("score", [skills.kge, skills.kge_2012])
+def test_kge_components_use_the_same_pairs(score):
+    sim = xr.DataArray([2.0, 4.0, np.nan, 8.0], dims="time")
+    obs = xr.DataArray([1.0, np.nan, 5.0, 6.0], dims="time")
+    xr.testing.assert_allclose(score(sim, obs), score(sim[[0, 3]], obs[[0, 3]]))
+    stations = xr.concat([sim, xr.full_like(sim, np.nan)], dim="station")
+    result = score(stations.chunk({"station": 1}), obs).compute()
+    assert result.isel(station=1).to_dataarray().isnull().all()
+
+
+def test_skills_pair_each_station_lazily():
+    sim = xr.DataArray(
+        [[2.0, 1.0, 0.0], [5.0, 2.0, 1.0], [np.nan, 10.0, 2.0]],
+        dims=("date", "station"),
+    ).chunk({"station": 2})
+    obs = xr.DataArray(
+        [[1.0, 1.0, 0.0], [2.0, 2.0, np.nan], [10.0, 10.0, 2.0]],
+        dims=("date", "station"),
+    )
+    nse = skills.nashsutcliffe(sim, obs, dim="date")
+    assert nse.chunks is not None
+    np.testing.assert_allclose(nse.compute(), [-19.0, 1.0, 1.0])
+    np.testing.assert_allclose(skills.mse(sim, obs, dim="date").compute(), [5, 0, 0])
+    np.testing.assert_allclose(
+        skills.rsr(sim, obs, dim="date").compute(), [np.sqrt(20), 0, 0]
+    )
+    np.testing.assert_allclose(
+        skills.pearson_correlation(sim, obs, dim="date").compute(), [1, 1, 1]
+    )
