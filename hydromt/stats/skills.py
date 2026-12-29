@@ -1,4 +1,8 @@
-"""Implementation of necessary statistical methods."""
+"""Statistical methods for comparing simulated and observed time series.
+
+Error and correlation scores use the time steps where both series have finite
+values. A station with no valid pairs gets a missing score.
+"""
 
 import bottleneck
 import numpy as np
@@ -426,11 +430,9 @@ def kge(sim, obs, dim="time"):
     xarray DataSet
         Kling-Gupta Efficiency and with decomposed scores
     """
-    cc = pearson_correlation(sim, obs, dim=dim)
+    cc, alpha, beta = _kge_components(sim, obs, dim)
     cc.name = "kge_pearson_coef"
-    alpha = sim.std(dim=dim) / obs.std(dim=dim)
     alpha.name = "kge_rel_var"
-    beta = sim.sum(dim=dim) / obs.sum(dim=dim)
     beta.name = "kge_bias"
     kge = 1 - np.sqrt((cc - 1) ** 2 + (alpha - 1) ** 2 + (beta - 1) ** 2)
     kge.name = "kge"
@@ -461,14 +463,9 @@ def kge_2012(sim, obs, dim="time"):
     xarray DataSet
         Kling-Gupta Efficiency (2012) and with decomposed scores
     """
-    cc = pearson_correlation(sim, obs, dim=dim)
+    cc, alpha, beta = _kge_components(sim, obs, dim, use_cv=True)
     cc.name = "kge_2012_pearson_coef"
-    beta = sim.sum(dim=dim) / obs.sum(dim=dim)
     beta.name = "kge_2012_bias"
-    # divide alpha by bias
-    alpha = (sim.std(dim=dim) * obs.sum(dim=dim)) / (
-        obs.std(dim=dim) * sim.sum(dim=dim)
-    )
     alpha.name = "kge_2012_rel_var"
     kge_2012 = 1 - np.sqrt((cc - 1) ** 2 + (alpha - 1) ** 2 + (beta - 1) ** 2)
     kge_2012.name = "kge_2012"
@@ -476,24 +473,68 @@ def kge_2012(sim, obs, dim="time"):
     return ds_out
 
 
-# correlation ufunc function
-# from http://xarray.pydata.org/en/stable/dask.html#automatic-parallelization
-def _covariance(x, y):
-    return np.nanmean(
-        (x - np.nanmean(x, axis=-1, keepdims=True))
-        * (y - np.nanmean(y, axis=-1, keepdims=True)),
-        axis=-1,
+def _kge_components(sim, obs, dim, use_cv=False):
+    """Use the same time steps for all components of the parametric KGE."""
+
+    def components(x, y):
+        x, y = _paired(x, y)
+        beta = _divide(np.nansum(x, axis=-1), np.nansum(y, axis=-1))
+        cc, sx, sy = _correlation_terms(x, y)
+        # The common sample count cancels in the ratio of standard deviations.
+        alpha = _divide(sx, sy)
+        if use_cv:
+            alpha = _divide(alpha, beta)
+        return cc, alpha, beta
+
+    return xr.apply_ufunc(
+        components,
+        sim,
+        obs,
+        input_core_dims=[[dim], [dim]],
+        output_core_dims=[[], [], []],
+        dask="parallelized",
+        output_dtypes=[float] * 3,
     )
 
 
+def _paired(x, y):
+    """Mask both series at every unpaired time step."""
+    valid = np.isfinite(x) & np.isfinite(y)
+    return np.where(valid, x, np.nan), np.where(valid, y, np.nan)
+
+
+def _divide(numerator, denominator):
+    """Return NaN for undefined scores, including empty sums."""
+    return numerator / np.where(denominator == 0, np.nan, denominator)
+
+
+def _centered(x, axis=-1):
+    """Subtract the mean along the time axis, allowing all-missing stations."""
+    # Shift first so that a constant series has exactly zero variance.
+    x = x - np.nanmin(x, axis=axis, keepdims=True, initial=np.inf)
+    total = np.nansum(x, axis=axis, keepdims=True, dtype=float)
+    count = np.sum(np.isfinite(x), axis=axis, keepdims=True)
+    return x - _divide(total, count)
+
+
 def _pearson_correlation(x, y):
-    return _covariance(x, y) / (np.nanstd(x, axis=-1) * np.nanstd(y, axis=-1))
+    x, y = _paired(x, y)
+    return _correlation_terms(x, y)[0]
+
+
+def _correlation_terms(x, y):
+    """Return correlation and the norms of the two centered series."""
+    x, y = _centered(x), _centered(y)
+    sx = np.sqrt(np.nansum(x**2, axis=-1))
+    sy = np.sqrt(np.nansum(y**2, axis=-1))
+    return _divide(np.nansum(x * y, axis=-1), sx * sy), sx, sy
 
 
 def _spearman_correlation(x, y):
+    x, y = _paired(x, y)
     x_ranks = bottleneck.nanrankdata(x, axis=-1)
     y_ranks = bottleneck.nanrankdata(y, axis=-1)
-    return _pearson_correlation(x_ranks, y_ranks)
+    return _correlation_terms(x_ranks, y_ranks)[0]
 
 
 # numpy functions
@@ -505,41 +546,45 @@ def _fdc_alpha(sim, obs, axis=-1):
 
 def _bias(sim, obs, axis=-1):
     """Bias."""
-    return np.nansum(sim - obs, axis=axis) / np.nansum(np.isfinite(obs), axis=axis)
+    sim, obs = _paired(sim, obs)
+    return _divide(np.nansum(sim - obs, axis=axis), np.sum(np.isfinite(obs), axis=axis))
 
 
 def _pbias(sim, obs, axis=-1):
     """Percentual bias."""
-    return 100 * np.nansum(sim - obs, axis=axis) / np.nansum(obs, axis=axis)
+    sim, obs = _paired(sim, obs)
+    return _divide(100 * np.nansum(sim - obs, axis=axis), np.nansum(obs, axis=axis))
 
 
 def _ve(sim, obs, axis=-1):
     """Volumetric Error."""
-    ve = 1 - np.nansum(np.absolute(sim - obs), axis=axis) / np.nansum(obs, axis=axis)
-    return ve
+    sim, obs = _paired(sim, obs)
+    return 1 - _divide(
+        np.nansum(np.abs(sim - obs), axis=axis), np.nansum(obs, axis=axis)
+    )
 
 
 def _mse(sim, obs, axis=-1):
     """Mean squared error."""
-    mse = np.nansum((obs - sim) ** 2, axis=axis) / np.nansum(
-        np.isfinite(obs), axis=axis
+    sim, obs = _paired(sim, obs)
+    return _divide(
+        np.nansum((obs - sim) ** 2, axis=axis), np.sum(np.isfinite(obs), axis=axis)
     )
-    return mse
+
+
+def _squared_error_ratio(sim, obs, axis):
+    """Ratio of squared error to observed variation for NSE and RSR."""
+    sim, obs = _paired(sim, obs)
+    error = np.nansum((sim - obs) ** 2, axis=axis)
+    variation = np.nansum(_centered(obs, axis=axis) ** 2, axis=axis)
+    return _divide(error, variation)
 
 
 def _rsr(sim, obs, axis=-1):
     """RMSE-observations standard deviation."""
-    rmse = np.sqrt(_mse(sim, obs, axis=axis))
-    stdev = np.sqrt(
-        np.nansum((obs - np.nanmean(obs, axis=axis)) ** 2, axis=axis)
-        / np.nansum(np.isfinite(obs), axis=axis)
-    )
-    return rmse / stdev
+    return np.sqrt(_squared_error_ratio(sim, obs, axis))
 
 
 def _nse(sim, obs, axis=-1):
-    """nash-sutcliffe efficiency."""
-    obs_mean = np.nanmean(obs, axis=axis)
-    a = np.nansum((sim - obs) ** 2, axis=axis)
-    b = np.nansum((obs - obs_mean[..., None]) ** 2, axis=axis)
-    return 1 - a / b
+    """Nash-Sutcliffe efficiency."""
+    return 1 - _squared_error_ratio(sim, obs, axis)
